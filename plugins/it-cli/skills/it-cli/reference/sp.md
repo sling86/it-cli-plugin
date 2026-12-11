@@ -392,6 +392,17 @@ its sp permissions restore-inheritance https://example.sharepoint.com/sites/Fina
 its sp permissions restore-inheritance https://example.sharepoint.com/sites/Finance "Payroll" --confirm
 ```
 
+## links
+
+### `its sp links activity <siteId> [path]`
+When sharing links were last used: who opened an item through a link (anyone / organisation / specific people), from where and when, read from the unified audit log (Graph beta /security/auditLog/queries). Creates an audit query, waits for it (--wait seconds, default 300), reads the records. If it times out it prints the query id: re-check with --query <id>. --with-links also scans the site for its links so unused ones show as 'not used in N days' (slow on a big site). The audit log names the item and link type, not the individual link. Needs the delegated AuditLogsQuery-SharePoint.Read.All (or AuditLogsQuery.Read.All).
+Flags: `--days` Look back this many days (1-180, default 30) · `--wait` Seconds to wait for the audit query (default 300) · `--query` Read an audit query already created (its id), instead of creating one · `--with-links` Also list the site's links so unused ones show up
+```bash
+its sp links activity https://example.sharepoint.com/sites/Finance
+its sp links activity <site> 'Shared Documents/Budgets' --days 90 --with-links
+its sp links activity <site> --query <query-id>
+```
+
 ## groups
 
 ### `its sp groups <site>`

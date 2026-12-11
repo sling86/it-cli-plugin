@@ -232,3 +232,16 @@ Flags: `--workspace` Workspace ID (required) · `--failing` Only datasets whose 
 ```bash
 its pbi my refresh-status --workspace <id> --failing
 ```
+
+## gateways
+
+### `its pbi gateways`
+List the data gateways you can see: name, type, status, version. Delegated (`its pbi my login`).
+
+### `its pbi gateways datasources <gateway>`
+A gateway's data sources: type, connection (server/database or URL), credential type and whether the credentials pass Power BI's check. Never prints credentials. Delegated.
+
+## datasets
+
+### `its pbi datasets datasources <workspace> <dataset>`
+Which gateway / connection each of a dataset's data sources uses, and whether its credentials pass (the usual 'refresh failed: credentials' check). Never prints credentials. Delegated.

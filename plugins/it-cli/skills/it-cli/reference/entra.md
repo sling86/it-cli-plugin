@@ -647,6 +647,31 @@ its entra authmethods patch fido2 --body @./fido2.json --confirm
 its entra authmethods patch TemporaryAccessPass @./tap-policy.json
 ```
 
+### `its entra authmethods migration`
+Show the authentication methods policy migration state (legacy MFA/SSPR method settings → the authentication methods policy), or change it with `migration set pre-migration|migration-in-progress|migration-complete`. SETTING migration-complete turns OFF the legacy MFA and SSPR method settings TENANT-WIDE. Without --confirm a change only previews, then it reads back. Needs Policy.ReadWrite.AuthenticationMethod.
+Flags: `--dry-run` Print the PATCH body without sending · `--confirm` Apply this TENANT-WIDE change
+```bash
+its entra authmethods migration
+its entra authmethods migration set migration-complete
+its entra authmethods migration set migration-in-progress --confirm
+```
+
+### `its entra authmethods campaign`
+Show the registration campaign (nudges users to set up Microsoft Authenticator), or change it with `campaign set --state enabled|disabled [--snooze-days 0-14] [--include-group <ids|all_users>]`. Only the fields you give change; the rest is kept. Without --confirm it previews, then reads back. Needs Policy.ReadWrite.AuthenticationMethod.
+Flags: `--state <enabled|disabled>` Campaign state · `--snooze-days` Days a user may snooze the nudge (0-14) · `--include-group` Comma-separated group object ids, or all_users, to target (replaces the current targets) · `--dry-run` Print the PATCH body without sending · `--confirm` Apply this TENANT-WIDE change
+```bash
+its entra authmethods campaign
+its entra authmethods campaign set --state enabled --snooze-days 3 --confirm
+```
+
+## sspr
+
+### `its entra sspr`
+Show who self-service password reset applies to and which methods are on. Read-only: Graph exposes allowedToUseSSPR (authorizationPolicy) and the method configurations, but has no write for SSPR scope (that is in the portal / legacy SSPR settings). Needs Policy.Read.All.
+```bash
+its entra sspr
+```
+
 ## consent
 
 ### `its entra consent <client_app_id>`

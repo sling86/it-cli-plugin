@@ -243,3 +243,10 @@ Flags: `--status <error|ready|on-hold|in-process|finished>` Only this status · 
 ### `its bc jobqueue errors`
 Failed job queue runs with the error text, newest first. Default window is the last 24 hours. Reads standard v2.0 (jobQueueLogEntries, status Error).
 Flags: `--since` Window start: -24h, -7d, a date or an ISO time (default -24h) · `--company` Company name or id, exact (REQUIRED when the environment has more than one company) · `--env` BC environment name (default: BC_ENVIRONMENT) · `--top` Max rows (default 50)
+
+### `its bc jobqueue restart <id>`
+Restart a job queue entry (set it back to Ready) with the standard API's bound `restart` action. Needs --env and --confirm; previews without --confirm. Takes the `id` column from `jobqueue list`.
+Flags: `--company` Company name or id, exact (REQUIRED when the environment has more than one company) · `--env` BC environment name — REQUIRED for writes, never defaulted · `--confirm` Apply the change
+```bash
+its bc jobqueue restart <id> --env Support --company "Contract Candles & Diffusers" --confirm
+```
