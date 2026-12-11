@@ -61,6 +61,14 @@ its exo groups remove-member "All Staff" jane.smith@example.com
 
 ## mailboxes
 
+### `its exo mailboxes set-inbox-rule <mailbox> <rule>`
+Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after.
+Flags: `--enabled <on|off>` Turn the rule on or off · `--name` Rename the rule · `--move-to` Move matching mail to this folder (a name in this mailbox, or a full id like user@x.com:\Archive) · `--forward-to` Forward matching mail to this address (replaces the current forward list) · `--stop-processing <on|off>` Stop processing later rules when this one matches · `--allow-external` Allow --forward-to an address outside the organisation · `--accept-client-rule-loss` Required with --confirm: accept that Exchange deletes this mailbox's Outlook-only (client-side) rules · `--confirm` Required to change
+```bash
+its exo mailboxes set-inbox-rule accounts@example.com "Forward invoices" --enabled off --confirm
+its exo mailboxes set-inbox-rule accounts@example.com "Invoices" --move-to Archive
+```
+
 ### `its exo mailboxes`
 List mailboxes (optionally filtered by type). Surfaces the most common fields; pass --json for raw shape.
 Flags: `--type <UserMailbox|SharedMailbox|RoomMailbox|EquipmentMailbox>` Mailbox type filter
@@ -218,6 +226,16 @@ Flags: `--confirm` Apply the policy
 its exo mailboxes set-retention-policy jo@example.com "Default MRM Policy" --confirm
 ```
 
+## inbox-rules
+
+### `its exo inbox-rules set <mailbox> <rule>`
+Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after.
+Flags: `--enabled <on|off>` Turn the rule on or off · `--name` Rename the rule · `--move-to` Move matching mail to this folder (a name in this mailbox, or a full id like user@x.com:\Archive) · `--forward-to` Forward matching mail to this address (replaces the current forward list) · `--stop-processing <on|off>` Stop processing later rules when this one matches · `--allow-external` Allow --forward-to an address outside the organisation · `--accept-client-rule-loss` Required with --confirm: accept that Exchange deletes this mailbox's Outlook-only (client-side) rules · `--confirm` Required to change
+```bash
+its exo inbox-rules set accounts@example.com "Forward invoices" --enabled off --confirm
+its exo inbox-rules set accounts@example.com "Invoices" --move-to Archive
+```
+
 ## rules
 
 ### `its exo rules`
@@ -245,6 +263,13 @@ Flags: `--from` Condition: sender address(es), comma-separated · `--from-domain
 ```bash
 its exo rules create "Tag external" --from-scope NotInOrganization --prepend-subject "[EXTERNAL] " --confirm
 its exo rules create "Block spoof" --from-domain example.com --from-scope NotInOrganization --reject "Spoofed sender" --dry-run
+```
+
+### `its exo rules set-exceptions <rule>`
+Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after.
+Flags: `--add-domain` Domain(s) to add, comma-separated · `--remove-domain` Domain(s) to remove, comma-separated · `--allow-empty` Allow the result to be an empty list · `--confirm` Required to change
+```bash
+its exo transport-rules set-exceptions "Block external forward" --add-domain partner.com --confirm
 ```
 
 ### `its exo rules disable <name>`
@@ -281,6 +306,13 @@ Flags: `--from` Condition: sender address(es), comma-separated · `--from-domain
 ```bash
 its exo transport-rules create "Tag external" --from-scope NotInOrganization --prepend-subject "[EXTERNAL] " --confirm
 its exo transport-rules create "Block spoof" --from-domain example.com --from-scope NotInOrganization --reject "Spoofed sender" --dry-run
+```
+
+### `its exo transport-rules set-exceptions <rule>`
+Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after.
+Flags: `--add-domain` Domain(s) to add, comma-separated · `--remove-domain` Domain(s) to remove, comma-separated · `--allow-empty` Allow the result to be an empty list · `--confirm` Required to change
+```bash
+its exo transport-rules set-exceptions "Block external forward" --add-domain partner.com --confirm
 ```
 
 ### `its exo transport-rules disable <name>`
@@ -614,6 +646,13 @@ its exo outbound-spam list
 One outbound spam policy in full (read-only).
 ```bash
 its exo outbound-spam get Default
+```
+
+### `its exo outbound-spam create <name>`
+Create an outbound spam policy (New-HostedOutboundSpamFilterPolicy) and, with --from, the rule that applies it (New-HostedOutboundSpamFilterRule, same name). Without --from the policy applies to nobody. Refuses a name that already exists. Preview without --confirm; reads both back after.
+Flags: `--auto-forwarding <On|Off|Automatic>` External auto-forwarding: On|Off|Automatic · `--from` Sender mailbox address(es) the policy applies to, comma-separated · `--priority` Rule order (0-9999, lower runs first); needs --from · `--confirm` Required to create
+```bash
+its exo outbound-spam create "No forwarding" --auto-forwarding Off --from a@example.com,b@example.com --confirm
 ```
 
 ### `its exo outbound-spam update <policy>`

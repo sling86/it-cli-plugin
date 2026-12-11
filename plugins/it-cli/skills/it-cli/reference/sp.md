@@ -336,6 +336,15 @@ its sp permissions inheritance https://example.sharepoint.com/sites/Finance "Doc
 its sp permissions inheritance https://example.sharepoint.com/sites/Finance "/sites/Finance/Shared Documents/Payroll"
 ```
 
+### `its sp permissions set-level <site>`
+Change the permission level a group or person already holds on a site, list, library, folder, file or list item (e.g. Visitors from Read to Edit). Adds the new level first, then removes the old one, so access is never dropped. Limited Access is left alone. Refuses on something that inherits its permissions unless --break-inheritance (which copies the current grants first). Without --confirm, shows current level -> new level and changes nothing. Reads it back.
+Flags: `--principal` Group name, user email/UPN or login name that already holds access · `--level` Permission level: Read, Contribute, Edit, Full Control or a custom level name · `--list` List or library title (default: the site itself) · `--item` Server-relative path (starts with /) of a folder or file, or a list item id with --list · `--break-inheritance` Allow breaking inheritance (copying current grants) when the object inherits · `--confirm` Change the level
+```bash
+its sp permissions set-level https://example.sharepoint.com/sites/Finance --principal "Finance Visitors" --level Edit
+its sp permissions set-level https://example.sharepoint.com/sites/Finance --list Documents --principal jo@example.com --level Contribute --confirm
+its sp permissions set-level https://example.sharepoint.com/sites/Finance --item "/sites/Finance/Shared Documents/Payroll" --principal "Finance Visitors" --level Read --break-inheritance --confirm
+```
+
 ### `its sp permissions break-inheritance <site> <target>`
 Stop a list, library, folder or file inheriting permissions from its parent. By default the current grants are copied across first, so nobody loses access; --no-copy starts it empty (only the person running this keeps access). Items below it that already had their own permissions are left alone. Without --confirm, shows the current state only. Reads it back.
 Flags: `--no-copy` Start with no grants instead of copying the inherited ones · `--confirm` Break inheritance

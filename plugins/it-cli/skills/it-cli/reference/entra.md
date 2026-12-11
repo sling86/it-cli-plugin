@@ -559,6 +559,14 @@ its entra ca update-named-location "Chi office" --add-range 198.51.100.0/24 --co
 
 ## authmethods
 
+### `its entra authmethods require-reregister <user_id>`
+Make a user register MFA again: deletes ALL their authentication methods except the password (Authenticator, phone, FIDO2, TAP, email, OATH, Windows Hello), then revokes their sign-in sessions. Without --confirm it lists every method that would go. Refuses a break-glass account (ENTRA_BG01_UPN / ENTRA_BG02_UPN must be set) and the account you are signed in as. Reads the methods back afterwards. Falls back to the app for the deletes like `authmethods remove`.
+Flags: `--confirm` Actually delete (without it, only a preview)
+```bash
+its entra authmethods require-reregister jane.smith@example.com
+its entra authmethods require-reregister jane.smith@example.com --confirm
+```
+
 ### `its entra authmethods user <user_id>`
 List one user's registered authentication methods (Authenticator, FIDO2, phone, OATH, email, Windows Hello, TAP, password) with the ids `authmethods remove` takes. Always reads live.
 ```bash
@@ -813,6 +821,20 @@ its entra directory app-usage
 ```
 
 ## devices
+
+### `its entra devices join-policy`
+Show who may Entra-join devices (tenant-wide device registration policy, beta). To change it use `devices join-policy-set`. Needs Policy.Read.All.
+```bash
+its entra devices join-policy
+```
+
+### `its entra devices join-policy-set`
+Change who may Entra-join devices. TENANT-WIDE: it applies to every user in the tenant straight away. Reads the policy, swaps only azureADJoin.allowedToJoin, PUTs it back (beta) and reads it back. Without --confirm it only previews. Needs Policy.ReadWrite.DeviceConfiguration.
+Flags: `--azure-ad-join <all|none|selected>` Who may join devices · `--users` With selected: comma-separated user object ids · `--groups` With selected: comma-separated group object ids · `--confirm` Apply this TENANT-WIDE change
+```bash
+its entra devices join-policy-set --azure-ad-join none
+its entra devices join-policy-set --azure-ad-join selected --groups 8f1c2d3e-... --confirm
+```
 
 ### `its entra devices`
 List Entra-registered and Entra-joined devices. Wider than `its intune devices`, which only sees Intune-managed ones — filter with --filter isManaged=false to find registered-but-unenrolled devices. Needs Device.Read.All.
