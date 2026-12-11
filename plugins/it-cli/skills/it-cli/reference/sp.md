@@ -138,7 +138,37 @@ its sp lists delete-item example.sharepoint.com,1a2b,3c4d --list "IT Assets" --i
 its sp lists delete-item <site-id> --list <list-id> --item <item-id> --confirm
 ```
 
+## libraries
+
+### `its sp libraries settings <site> <library>`
+Versioning, major/minor version limits, require check-out and content approval for a document library (SharePoint REST).
+```bash
+its sp libraries settings https://example.sharepoint.com/sites/Finance "Documents"
+```
+
+### `its sp libraries set <site> <library>`
+Change a document library's settings: versioning, major version limit, minor versions, require check-out, content approval. Only the flags you give change. Lowering --major-limit deletes the oldest versions of each file on its next edit. Without --confirm, shows the change and warnings and does nothing. Reads it back.
+Flags: `--versioning <on|off>` Keep version history · `--major-limit` Major versions to keep (1-50000; needs versioning on) · `--minor <on|off>` Draft (minor) versions · `--require-checkout <on|off>` People must check a file out to edit it · `--approval <on|off>` Content approval · `--confirm` Apply the change
+```bash
+its sp libraries set https://example.sharepoint.com/sites/Finance "Documents" --versioning on --major-limit 50 --dry-run
+its sp libraries set https://example.sharepoint.com/sites/Finance "Documents" --require-checkout off --confirm
+```
+
 ## files
+
+### `its sp files checked-out <site> <library>`
+Files checked out in a document library, who has them and when they were last modified (a checked-out file keeps its last-modified time from when it was checked out). SharePoint REST.
+```bash
+its sp files checked-out https://example.sharepoint.com/sites/Finance "Documents"
+```
+
+### `its sp files check-in <site> <library> [path]`
+Check in checked-out files in a library as a major version: --all, or server-relative paths starting with /. Not the same as `files checkin`, which does one item by Graph id. Without --confirm, lists what would be checked in and does nothing. Reports each file and reads the list back.
+Flags: `--all` Check in every checked-out file in the library · `--comment` Check-in comment (up to 1023 characters) · `--confirm` Check the files in
+```bash
+its sp files check-in https://example.sharepoint.com/sites/Finance "Documents" --all --dry-run
+its sp files check-in https://example.sharepoint.com/sites/Finance "Documents" "/sites/Finance/Shared Documents/a.docx" --comment "Done" --confirm
+```
 
 ### `its sp files download`
 Download a drive item to disk (--out) or pipe binary-safe to stdout. Resolves the pre-signed @microsoft.graph.downloadUrl from item metadata and fetches that — `sp graph get .../content` corrupts binary on the UTF-8 path.

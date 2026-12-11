@@ -35,6 +35,13 @@ its unifi sites sysinfo
 AP radio stats across a site: channel, transmit power, utilisation, clients, retries and satisfaction. One row per radio; unavailable stats stay unknown.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Read every site
 
+### `its unifi aps set-radio <ap>`
+Change one radio on an access point: transmit power, channel and/or width. Reads the AP, changes only that band's radio_table entry and sends the full radio_table back. Preview (current -> new) without --confirm; reads back after.
+Flags: `--band <2g|5g|6g>` Radio band · `--power` Transmit power: auto, low, medium, high or a number of dBm · `--channel` Channel number valid for the band, or auto · `--width <20|40|80|160>` Channel width in MHz · `--confirm` Apply the change · `--site` Site code, ID or friendly name
+```bash
+its unifi aps set-radio "Office AP" --band 5g --power low --channel 36 --site hq --confirm
+```
+
 ## devices
 
 ### `its unifi devices`

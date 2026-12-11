@@ -2,7 +2,7 @@
 
 > Auto-generated from the live command definitions. Do not edit by hand.
 
-**21 providers** · **277 resources** · **1056 commands**. Pick a provider for its full command list.
+**21 providers** · **281 resources** · **1070 commands**. Pick a provider for its full command list.
 
 | Provider | Alias | Resources | Commands |
 |----------|-------|-----------|----------|
@@ -10,12 +10,12 @@
 | [Entra ID](./entra.md) | `entra` | 26 | 150 |
 | [Dokploy](./dokploy.md) | `dokploy` | 25 | 126 |
 | [Bitwarden](./bw.md) | `bw` | 17 | 72 |
-| [SharePoint](./sp.md) | `sp` | 12 | 62 |
-| [UniFi Network](./unifi.md) | `unifi` | 20 | 56 |
+| [SharePoint](./sp.md) | `sp` | 13 | 66 |
+| [UniFi Network](./unifi.md) | `unifi` | 20 | 57 |
 | [Wrike](./wrike.md) | `wrike` | 17 | 66 |
 | [Azure CLI](./az.md) | `az` | 14 | 30 |
 | [Exchange Online](./exo.md) | `exo` | 19 | 95 |
-| [Intune](./intune.md) | `intune` | 24 | 78 |
+| [Intune](./intune.md) | `intune` | 27 | 87 |
 | [UniFi Protect](./protect.md) | `protect` | 10 | 16 |
 | [Power BI](./pbi.md) | `pbi` | 9 | 30 |
 | [Power Platform](./pa.md) | `pa` | 5 | 16 |
