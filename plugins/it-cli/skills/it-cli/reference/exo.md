@@ -673,3 +673,40 @@ Flags: `--auto-reply <on|off>` Automatic replies: on|off · `--auto-forward <on|
 ```bash
 its exo remote-domains set Default --auto-forward off --confirm
 ```
+
+## antiphish
+
+### `its exo antiphish`
+Anti-phishing policies with their impersonation settings and exclusion counts (read-only).
+```bash
+its exo antiphish list
+```
+
+### `its exo antiphish get <policy>`
+One anti-phishing policy in full, including the protected users and domains and both exclusion lists (read-only).
+```bash
+its exo antiphish get "Office365 AntiPhish Default"
+```
+
+### `its exo antiphish set-exclusions <policy>`
+Add or remove senders and domains that impersonation protection ignores (Set-AntiPhishPolicy -ExcludedSenders / -ExcludedDomains). Those parameters replace the whole list, so this reads the current lists, merges your change and sends the full result. Values are comma-separated. Preview without --confirm; reads the policy back after.
+Flags: `--add-sender` Sender address(es) to exclude · `--remove-sender` Sender address(es) to stop excluding · `--add-domain` Domain(s) to exclude · `--remove-domain` Domain(s) to stop excluding · `--confirm` Required to change
+```bash
+its exo antiphish set-exclusions "Office365 AntiPhish Default" --add-sender ceo@partner.com --add-domain partner.com --confirm
+```
+
+## submissions
+
+### `its exo submissions`
+Defender threat submissions (mail reported as phishing, spam, malware or not junk) with their verdicts (read-only). Graph beta; needs ThreatSubmission.ReadWrite.
+Flags: `--top` How many to fetch (1-500, default 50)
+```bash
+its exo submissions list --top 20
+```
+
+### `its exo submissions create`
+Report one message to Microsoft Defender (POST /security/threatSubmission/emailThreats, Graph beta). The message is named by its Graph URL; Microsoft stores only metadata. Preview without --confirm; reads the submission back after.
+Flags: `--message-uri` Graph URL of the message: https://graph.microsoft.com/v1.0/users/<user>/messages/<id> · `--recipient` Mailbox address that received the message · `--category <phishing|spam|notJunk|malware>` What it is: phishing|spam|notJunk|malware · `--confirm` Required to submit
+```bash
+its exo submissions create --message-uri https://graph.microsoft.com/v1.0/users/a@example.com/messages/AAMk... --recipient a@example.com --category phishing --confirm
+```

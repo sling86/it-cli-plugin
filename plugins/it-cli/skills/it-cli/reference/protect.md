@@ -109,11 +109,32 @@ Flags: `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive)
 List saved views (liveviews) with the cameras each one shows.
 Flags: `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
 
+### `its protect liveviews create`
+Create a saved view with one camera per slot. --layout is Protect's layout number (1-26); cameras take ids or names. Previews without --confirm, reads back after. The layout-to-slot-count table is not published, so the read-back checks the layout stuck.
+Flags: `--name` Name of the new view · `--layout` Layout number (1-26) · `--cameras` Comma-separated camera ids or names · `--confirm` Apply the change · `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
+```bash
+its protect liveviews create --name "Burn Rooms" --layout 4 --cameras "Burn 1,Burn 2" --confirm
+```
+
+### `its protect liveviews update`
+Rename a saved view and/or swap its cameras (one camera per existing slot). Id or name. Previews without --confirm, reads back after.
+Flags: `--name` New name · `--cameras` Comma-separated camera ids or names, one per slot · `--confirm` Apply the change · `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
+```bash
+its protect liveviews update "Burn Rooms" --name "Burn Rooms 2" --confirm
+```
+
 ## viewports
 
 ### `its protect viewports`
 List Viewports (the TV boxes) with their state and which saved view each is set to.
 Flags: `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
+
+### `its protect viewports set`
+Point a Viewport (TV box) at a different saved view. Both take an id or a name; an ambiguous name is refused. Previews without --confirm, reads back after.
+Flags: `--liveview` Liveview id or name · `--confirm` Apply the change · `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
+```bash
+its protect viewports set "R&D" --liveview "Burn Rooms" --confirm
+```
 
 ## backups
 

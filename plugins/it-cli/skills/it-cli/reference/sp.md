@@ -468,6 +468,21 @@ Flags: `--page` Page ID
 its sp pages get <site-id> --page <page-id>
 ```
 
+### `its sp pages create <site>`
+Create a modern page (draft, not published). With --text it holds one text web part (plain text: blank line = new paragraph, # heading). Without --confirm, shows the request body and changes nothing. Reads the page back. Publish it with `pages publish`.
+Flags: `--name` File name, must end .aspx, no path characters · `--title` Page title · `--layout <article|home>` Page layout (default article) · `--text` Plain text for one text web part · `--confirm` Create the page
+```bash
+its sp pages create https://example.sharepoint.com/sites/IT --name it-help.aspx --title "IT help" --text "Call 1234."
+its sp pages create https://example.sharepoint.com/sites/IT --name it-help.aspx --title "IT help" --layout article --confirm
+```
+
+### `its sp pages publish <site> <page>`
+Publish a page, by id or file name. Without --confirm, names the page and changes nothing. Reads the state back.
+Flags: `--confirm` Publish the page
+```bash
+its sp pages publish https://example.sharepoint.com/sites/IT it-help.aspx --confirm
+```
+
 ## dashboard
 
 ### `its sp dashboard`

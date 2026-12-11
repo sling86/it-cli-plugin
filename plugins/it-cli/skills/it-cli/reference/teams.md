@@ -275,6 +275,13 @@ One call: each side's client, network (wifi or wired, VPN) and devices, plus pac
 its teams calls get 11111111-2222-3333-4444-555555555555
 ```
 
+### `its teams calls quality <callId>`
+One call's streams, with the poor ones flagged using Microsoft's CQD audio thresholds (average round trip > 500 ms, packet loss > 10%, jitter > 30 ms). Video and screen-share are shown but not judged. App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not.
+Flags: `--poor` Show only the streams flagged poor
+```bash
+its teams calls quality 11111111-2222-3333-4444-555555555555
+```
+
 ## Gotchas
 
 - **`calls` is the one app-only command.** Graph call records have no delegated scope, so `its teams calls` uses the app-only identity (`CLIENT_ID`/`CLIENT_SECRET`, or `--auth az`) and needs the application permission `CallRecords.Read.All` with admin consent (declared in `manifest/entra-apps.jsonc`, not applied). The user filter is Graph's server-side `participants_v2/any(...)` combined with the time bound; that combination is not checked live. There is no local fallback, because the list never returns `participants_v2`. Lists stop at 10 pages and say so on stderr. VPN shows as connection type `tunnel`: Graph has no separate VPN flag.
