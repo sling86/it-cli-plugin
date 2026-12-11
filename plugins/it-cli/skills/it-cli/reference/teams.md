@@ -84,10 +84,11 @@ its teams chats create --with sam@example.com,jo@example.com --topic "Rollout" -
 
 ## presence
 
-### `its teams presence get`
-Your current Teams presence (availability + activity).
+### `its teams presence get [user]`
+Teams presence (availability + activity): yours, or another person's by UPN or object id (needs delegated Presence.Read.All).
 ```bash
 its teams presence
+its teams presence get jo@example.com
 ```
 
 ## meetings

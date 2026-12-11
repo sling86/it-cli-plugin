@@ -618,4 +618,11 @@ its exo outbound-spam update Default --recipient-limit-external 500 --action Blo
 ## remote-domains
 
 ### `its exo remote-domains`
-Remote domain settings (auto-forward, auto-reply, OOF types). Read-only.
+Remote domain settings (auto-forward, auto-reply, OOF types). Read-only; use remote-domains set to change one.
+
+### `its exo remote-domains set <domain>`
+Change a remote domain (Set-RemoteDomain). Only the flags you give are changed. Preview without --confirm; reads the domain back after. --auto-forward on lets users forward mail to that domain, so check the outbound spam policy too.
+Flags: `--auto-reply <on|off>` Automatic replies: on|off · `--auto-forward <on|off>` Automatic forwarding: on|off · `--delivery-reports <on|off>` Delivery reports: on|off · `--ooo <None|External|ExternalLegacy|InternalLegacy>` Out-of-office type: None|External|ExternalLegacy|InternalLegacy · `--confirm` Required to change
+```bash
+its exo remote-domains set Default --auto-forward off --confirm
+```

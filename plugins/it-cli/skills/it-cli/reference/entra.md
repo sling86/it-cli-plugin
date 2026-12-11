@@ -256,7 +256,7 @@ its entra groups remove-owner <group-id> --user jane.smith@example.com --confirm
 
 ### `its entra groups add-member <group_id>`
 Add a user to a group. Refuses dynamic-membership groups — Graph accepts the call but the dynamic engine immediately overrides. Also refuses if the candidate is disabled / a leaver / has an active namesake (lesson 326 — Adam picked the wrong Steve/Colette/Nick). Pass --force to override either guard.
-Flags: `--user` User ID or UPN to add · `--force` Override the dynamic-group guard AND the leaver / disabled / namesake guard · `--skip-leaver-check` Skip just the leaver/disabled/namesake guard (still enforces the dynamic-group guard)
+Flags: `--user` User ID or UPN to add · `--device` Device to add instead of a user: exact name, directory object id or deviceId · `--force` Override the dynamic-group guard AND the leaver / disabled / namesake guard · `--skip-leaver-check` Skip just the leaver/disabled/namesake guard (still enforces the dynamic-group guard)
 ```bash
 its entra groups add-member 8f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f --user jane.smith@example.com --confirm
 its entra groups add-member <group-id> --user jane.smith@example.com --confirm
@@ -265,7 +265,7 @@ its entra groups add-member <group-id> --user jane.smith@example.com --json --co
 
 ### `its entra groups remove-member <group_id>`
 Remove a user from a group (requires --confirm). Refuses dynamic-membership groups; pass --force to override.
-Flags: `--user` User ID or UPN to remove · `--confirm` Confirm the removal · `--force` Override the dynamic-group guard
+Flags: `--user` User ID or UPN to remove · `--device` Device to remove instead of a user: exact name, directory object id or deviceId · `--confirm` Confirm the removal · `--force` Override the dynamic-group guard
 ```bash
 its entra groups remove-member 8f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f --user jane.smith@example.com --confirm
 its entra groups remove-member <group-id> --user jane.smith@example.com --confirm
@@ -392,7 +392,7 @@ its entra roles assignments
 
 ### `its entra signin`
 List recent sign-in logs. Surfaces the most common fields; pass --json for raw shape.
-Flags: `--filter` OData filter expression · `--top` Number of results · `--all` Fetch all results (overrides --top) · `--user` Filter by user ID or UPN (auto-detected) · `--app` Filter by app display name · `--failed` Only failed sign-ins (errorCode ne 0) · `--status <success|failure>` Filter by sign-in status (alias for --failed=true when 'failure', --failed=false when 'success') · `--since` Look-back window (e.g. 1h, 6h, 1d, 7d)
+Flags: `--filter` OData filter expression · `--top` Number of results · `--all` Fetch all results (overrides --top) · `--user` Filter by user ID or UPN (auto-detected) · `--app` Filter by app display name · `--failed` Only failed sign-ins (errorCode ne 0) · `--status <success|failure>` Filter by sign-in status (alias for --failed=true when 'failure', --failed=false when 'success') · `--since` Look-back window (e.g. 1h, 6h, 1d, 7d) · `--type <interactive|non-interactive|all>` Which sign-ins: interactive (default), non-interactive (apps and background tokens, beta API) or all · `--device` Find sign-ins from one PC (name, object id or deviceId). Matched client-side, as the server-side filter times out. Uses --user, else the device's registered owner; searches both types over --since (default 7d)
 ```bash
 its entra signin --since 1h
 its entra signin --failed --since 24h
@@ -976,6 +976,27 @@ Per-app usage report for one enterprise app (name or appId): who is assigned (us
 Flags: `--since` Look-back window (e.g. 7d, 30d)
 ```bash
 its entra apps usage 'Claude AI MCP Client' --since 30d
+```
+
+### `its entra apps assignments <app>`
+Who is assigned to an enterprise app (users, groups, the role each holds). App is an appId, service principal object id or exact display name; an ambiguous name is an error.
+```bash
+its entra apps assignments 'Claude AI MCP Client'
+```
+
+### `its entra apps assign <app>`
+Assign users and/or groups to an enterprise app (POST appRoleAssignedTo). Without --confirm, previews. Already-assigned principals are reported, not re-posted. Reads the assignments back. Group names must match exactly (works with '&'); an ambiguous name or app is an error.
+Flags: `--group` Group id or exact display name (repeat for several) · `--user` User UPN or id (repeat for several) · `--role` App role value or id (needed when the app defines several) · `--confirm` Apply the change (without it, a preview)
+```bash
+its entra apps assign 'My App' --group 'BC Users' --confirm
+its entra apps assign <appId> --user jane.smith@example.com --role Reader --confirm
+```
+
+### `its entra apps unassign <app>`
+Remove users and/or groups from an enterprise app (DELETE appRoleAssignedTo). Without --confirm, previews. Principals that are not assigned are reported, not an error. Reads the assignments back.
+Flags: `--group` Group id or exact display name (repeat for several) · `--user` User UPN or id (repeat for several) · `--role` App role value or id (needed when the app defines several) · `--confirm` Apply the change (without it, a preview)
+```bash
+its entra apps unassign 'My App' --group 'BC Users' --confirm
 ```
 
 ## admin-bootstrap

@@ -104,6 +104,13 @@ its unifi devices power-cycle --mac 78:45:58:aa:bb:cc --port 7 --confirm
 its unifi devices power-cycle --mac <mac> --port 5
 ```
 
+### `its unifi devices set-port-profile <switch>`
+Set one switch port's port profile. Reads the switch, changes only that port's profile and sends the full port_overrides array back with every other port untouched. Preview (current -> new) without --confirm; reads back after.
+Flags: `--port` Port number · `--profile` Port profile name or id (see port-profiles list) · `--confirm` Apply the change · `--site` Site name override
+```bash
+its unifi devices set-port-profile "Office Switch" --port 7 --profile Cameras --site hq --confirm
+```
+
 ### `its unifi devices leds`
 Toggle all site LEDs on or off. Toggle the controller's status LEDs.
 Flags: `--enable` Enable LEDs (true/false) · `--site` Site name override
@@ -463,3 +470,21 @@ its unifi port-profiles list --site hq
 ### `its unifi audit`
 Audit RF and firewall/VLAN posture — co-channel overlap, unisolated VLANs, insecure WiFi defaults.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site
+
+## snmp
+
+### `its unifi snmp`
+SNMP setting per site: on/off, versions (v1/v2c/v3) and whether a community is set. The community itself is never shown. Without --site, one row per site.
+Flags: `--site` Site code, ID or friendly name (default: all sites)
+```bash
+its unifi snmp
+its unifi snmp --site "Head Office"
+```
+
+### `its unifi snmp set`
+Turn SNMP (v1/v2c) on for one site, optionally setting the community. Dry run unless --confirm; reads it back after the write. The community is never printed.
+Flags: `--site` Site code, ID or friendly name (required) · `--enable` Turn SNMP on · `--community` Community string to set · `--v2c` Use v1/v2c (the only mode this sets; same as --enable) · `--confirm` Confirm the write
+```bash
+its unifi snmp set --site "Head Office" --enable --community <community>
+its unifi snmp set --site "Head Office" --enable --community <community> --confirm
+```

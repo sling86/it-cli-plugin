@@ -368,8 +368,8 @@ its bw session list --watch
 ```
 
 ### `its bw session serve`
-Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI, so tools built against bw serve work unchanged. Ctrl+C to stop.
-Flags: `--port` Port (default 8087) · `--hostname` Bind address (default localhost; 'all' for every interface) · `--disable-origin-protection` Accept requests that carry an Origin header (browser pages). Off by default for a reason. · `--vault` Named vault profile (omit for default)
+Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI. Unlike the official CLI, a TCP bind needs the per-run bearer token printed to stderr; a unix:// socket needs none. Ctrl+C to stop.
+Flags: `--port` Port (default 8087) · `--hostname` Bind address (default localhost; 'all' for every interface; unix://<path> for a socket). TCP needs the per-run bearer token printed to stderr; a unix socket needs none · `--disable-origin-protection` Accept requests that carry an Origin header (browser pages). Off by default for a reason. · `--vault` Named vault profile (omit for default)
 ```bash
 its bw session serve --port 8087
 ```

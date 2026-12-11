@@ -1,6 +1,6 @@
 ---
 name: it-cli
-description: "Use the `its` CLI for THF IT operations: servers, endpoint/RMM agents, Entra ID, Intune, Microsoft 365, Outlook, SharePoint, Dokploy, Bitwarden, UniFi, Wrike, Azure, Cloudflare, Power BI, Power Platform, PeopleHR, factory attendance and Business Central. Use for device health, users, groups, licences, passwords, deployments, network, tickets, mailboxes, security audits, onboarding/offboarding, clocking, headcount, timesheets and absence. Prefer `its` over vendor CLIs or duplicate connectors."
+description: "Use the `its` CLI for THF IT operations: servers, endpoint/RMM agents, Entra ID, Intune, Microsoft 365, Outlook, SharePoint, Dokploy, Bitwarden, UniFi, Wrike, Azure, Power BI, Power Platform, PeopleHR, factory attendance and Business Central. Use for device health, users, groups, licences, passwords, deployments, network, tickets, mailboxes, security audits, onboarding/offboarding, clocking, headcount, timesheets and absence. Prefer `its` over vendor CLIs or duplicate connectors."
 ---
 
 # IT CLI (`its`)
@@ -128,14 +128,11 @@ For a command you can already name, prefer **live help** — `its <provider> <re
 | UniFi Protect | `protect` | Cameras, NVR storage, motion events | [protect](./reference/protect.md) |
 | Wrike | `wrike` | Tickets, tasks, projects, contacts | [wrike](./reference/wrike.md) |
 | Azure | `az` | Subscriptions, VMs, resources, Key Vault, storage, costs | [az](./reference/az.md) |
-| Cloudflare | `cf` | Zones, DNS, tunnels | [cf](./reference/cf.md) |
 | Power BI | `pbi` | Workspaces, reports, datasets (tenant + delegated `my`) | [pbi](./reference/pbi.md) |
 | Power Platform | `pa` | Environments, apps, flows | [pa](./reference/pa.md) |
 | PeopleHR | `hr` | Employee directory, starters, leavers, timesheets, holiday, sickness, other leave, lateness, PeopleHR → Entra sync | [hr](./reference/hr.md) |
 | Factory attendance | `attendance` | Read-only clocking terminals — punches, per-person summaries, exceptions, aggregate department headcount | [attendance](./reference/attendance.md) |
 | Business Central | `bc` | Companies, query + write records (standard or custom API), environments, apps, users/permissions | [bc](./reference/bc.md) |
-| GitHub | `gh` | Branch protection, webhooks (via local `gh`) | [gh](./reference/gh.md) |
-| M365 Service Health | `m365` | Service health, incidents, message centre | [m365](./reference/m365.md) |
 | Docs UI | `docs` | Browser-based command explorer | [docs](./reference/docs.md) |
 
 **Microsoft providers share one Entra app registration.** Entra, Intune, SharePoint and Power BI reuse `TENANT_ID` / `CLIENT_ID` / `CLIENT_SECRET`. Set up once, several providers light up. Business Central prefers its own dedicated app (`BC_CLIENT_ID` / `BC_CLIENT_SECRET`) with its own BC user and permissions.
