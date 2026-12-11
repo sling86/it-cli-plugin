@@ -483,10 +483,18 @@ its exo rooms create "Chi-3-Board-Room" --email chi-3-board@example.com --capaci
 ```
 
 ### `its exo rooms set-processing <room>`
-Change a room's booking policy (Set-CalendarProcessing). Only the flags you give are changed. Preview without --confirm; reads the policy back after. Flags only switch things on — to turn AllowConflicts or auto-accept off, use Exchange PowerShell.
-Flags: `--auto-accept` Set AutomateProcessing to AutoAccept · `--allow-conflicts` Allow double-booking · `--booking-window` How many days ahead it can be booked (0-1080) · `--max-duration` Longest booking in minutes (1-525600) · `--confirm` Required to change
+Change a room's booking policy (Set-CalendarProcessing). Only the flags you give are changed. Preview without --confirm; reads the policy back after. --auto-accept and --allow-conflicts take on|off (a bare flag means on); auto-accept off sets AutoUpdate.
+Flags: `--auto-accept <on|off>` on: AutomateProcessing AutoAccept; off: AutoUpdate · `--allow-conflicts <on|off>` Allow double-booking · `--booking-window` How many days ahead it can be booked (0-1080) · `--max-duration` Longest booking in minutes (1-525600) · `--confirm` Required to change
 ```bash
-its exo rooms set-processing Chi-2-RD-Meeting-Room@example.com --auto-accept --booking-window 90 --max-duration 240 --confirm
+its exo rooms set-processing Chi-2-RD-Meeting-Room@example.com --auto-accept on --booking-window 90 --max-duration 240 --confirm
+its exo rooms set-processing Chi-2-RD-Meeting-Room@example.com --allow-conflicts off --auto-accept off --confirm
+```
+
+### `its exo rooms set-timezone <room> <timezone>`
+Set a room's working-hours time zone (Set-MailboxCalendarConfiguration -WorkingHoursTimeZone). Takes a Windows time zone name, not an IANA one. Preview without --confirm; reads it back after.
+Flags: `--confirm` Required to change
+```bash
+its exo rooms set-timezone Chi-2-RD-Meeting-Room@example.com "GMT Standard Time" --confirm
 ```
 
 ### `its exo rooms set-place <room>`

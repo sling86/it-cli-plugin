@@ -550,6 +550,13 @@ Flags: `--ip` IP ranges in CIDR form, comma-separated (e.g. 203.0.113.0/24) · `
 its entra ca create-named-location "Chi office" --ip 203.0.113.0/24 --trusted --confirm
 ```
 
+### `its entra ca update-named-location <location>`
+Edit an existing IP named location: add or remove CIDR ranges (v4 and v6), rename it, or flip trusted. Graph REPLACES ipRanges on PATCH, so this reads the location, merges, and sends the full list. Refuses to remove the last range. Previews the before/after without --confirm; reads back after. Country locations are not supported (recreate them).
+Flags: `--add-range` CIDR range(s) to add, comma-separated · `--remove-range` CIDR range(s) to remove, comma-separated · `--name` New display name · `--trusted <on|off>` Mark trusted or not · `--confirm` Apply the change
+```bash
+its entra ca update-named-location "Chi office" --add-range 198.51.100.0/24 --confirm
+```
+
 ## authmethods
 
 ### `its entra authmethods user <user_id>`
@@ -919,6 +926,13 @@ Flags: `--cert` Certificate file (PEM or DER). Private key, if present, is never
 its entra apps add-cert its-sp-groups-reader --cert ./its-sp.pem --name its-sp-2026 --confirm
 ```
 
+### `its entra apps remove-cert <app> <cert>`
+Remove one certificate (by keyId or SHA-1 thumbprint) from an app registration. Graph replaces the whole keyCredentials list, so this sends the existing list minus that one. Refuses when it is the app's last credential (no other certificate or client secret). Previews without --confirm; reads back after.
+Flags: `--confirm` Remove it
+```bash
+its entra apps remove-cert its-sp-groups-reader 48F2F8FF9C32A8448E965CE0C3CCBFE609F1EE8A --confirm
+```
+
 ### `its entra apps add-password <app>`
 Rotate / add a client secret on an existing app registration. The plaintext secretText is only returned once.
 Flags: `--name` Display name for the secret · `--months` Lifetime in months
@@ -932,7 +946,7 @@ Flags: `--warn-days` Flag credentials expiring within this many days · `--expir
 
 ### `its entra apps rotate <app>`
 Mint a new client secret on an app registration and store it straight into the OS keychain (--env-key), Bitwarden (--bw), and/or a mode-0600 file (--to-file, for handing straight to `dokploy env set --from-file`). Additive — existing credentials are untouched unless --prune-expired. Output carries a fingerprint, never the secret (unless --include-secrets). Fails closed: if every storage target fails (locked vault, unavailable keychain) the new credential is rolled back and nothing is printed — pass --include-secrets to accept the secret on stderr instead.
-Flags: `--name` Display name for the new secret (default its-rotated-YYYY-MM) · `--months` Lifetime in months · `--env-file` Fall back to ~/.its/.env (plaintext, 0600) when the OS keychain and Bitwarden are both unavailable. Opt-in: without it, rotate fails closed rather than silently downgrading where the secret is stored. · `--env-key` Store the secret in the OS keychain under this env var name (must be a known secret key, e.g. CLIENT_SECRET) · `--bw` Upsert a "<app> - <secret name>" login item in the Bitwarden Infrastructure folder · `--to-file` Also write the secret to this path (created 0600 / owner-only) so it can be handed to another command — pairs with `its dokploy env set <app> KEY --from-file <path>`. Delete the file once consumed. · `--prune-expired` Also remove credentials that had already expired before this rotation (prompts per credential unless --confirm) · `--confirm` Skip the interactive confirmation
+Flags: `--name` Display name for the new secret (default its-rotated-YYYY-MM) · `--months` Lifetime in months · `--env-file` Fall back to ~/.its/.env (plaintext, 0600) when the OS keychain and Bitwarden are both unavailable. Opt-in: without it, rotate fails closed rather than silently downgrading where the secret is stored. · `--env-key` Store the secret in the OS keychain under this env var name (must be a known secret key, e.g. CLIENT_SECRET) · `--bw` Upsert a "<app> - <secret name>" login item in the Bitwarden Infrastructure folder · `--to-file` Also write the secret to this path (created 0600 / owner-only) so it can be handed to another command — pairs with `its dokploy env set <app> KEY --from-file <path>`. Delete the file once consumed. · `--prune-expired` Also remove credentials that had already expired before this rotation (prompts per credential unless --confirm) · `--cert` Rotate a CERTIFICATE instead of a secret: add this public certificate file (PEM/DER) next to the existing ones. Needs --confirm; previews without it. No secret is minted, so the sink flags are not used. · `--remove-old` With --cert: a SECOND run, once the new certificate is live on whatever uses it, that removes EVERY other certificate from the app (it refuses unless the --cert one is already on it). Client secrets are untouched. · `--confirm` Skip the interactive confirmation
 ```bash
 its entra apps rotate "its CLI" --env-key CLIENT_SECRET --months 12 --confirm
 its entra apps rotate "its CLI" --bw --prune-expired --confirm

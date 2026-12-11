@@ -716,6 +716,14 @@ Printer drivers installed on an agent. Use a Name from here as --driver for `pri
 its rmm printers drivers WKS-9
 ```
 
+### `its rmm printers remove-driver <agent> <driver>`
+Remove an installed printer driver by exact name (Remove-PrinterDriver). Refuses, and lists them, if any printer queue still uses it. --package also deletes the driver package from the driver store (pnputil /delete-driver, no /force, so Windows refuses if it is still in use). Reads back with Get-PrinterDriver. Without --confirm, previews. Requires an online agent.
+Flags: `--package` Also delete the driver package from the driver store · `--confirm` Remove the driver
+```bash
+its rmm printers remove-driver WKS-9 "HP Universal Printing PCL 6" --confirm
+its rmm printers remove-driver WKS-9 "HP Universal Printing PCL 6" --package --confirm
+```
+
 ### `its rmm printers add <agent>`
 Add a printer to an agent. --port as an IPv4 address creates a TCP/IP port of that name first (Add-PrinterPort); anything else must be an existing port name. The driver must already be installed (see `printers drivers`). Reads the printer back with Get-Printer. Without --confirm, previews. Requires an online agent; offline or overdue agents fail before any script is sent.
 Flags: `--name` Printer name · `--driver` Exact installed driver name · `--port` IPv4 address, or an existing port name · `--confirm` Add the printer
@@ -764,4 +772,20 @@ Remove one firewall rule by exact DisplayName. Refuses wildcards, no match, and 
 Flags: `--confirm` Remove the rule
 ```bash
 its rmm firewall remove WKS-9 "Label printer" --confirm
+```
+
+## bitlocker
+
+### `its rmm bitlocker suspend <agent>`
+Suspend BitLocker protection on C: for a number of reboots (--reboots, 1-15, default 1), e.g. before a BIOS update. Reads the status back. Never prints recovery passwords or key protectors. Without --confirm, previews. Online agent, exact hostname or agent ID.
+Flags: `--reboots` Reboots to stay suspended for (1-15, default 1) · `--confirm` Suspend protection
+```bash
+its rmm bitlocker suspend WKS-9 --confirm
+```
+
+### `its rmm bitlocker resume <agent>`
+Resume BitLocker protection on C:. Reads the status back. Never prints recovery passwords or key protectors. Without --confirm, previews. Online agent, exact hostname or agent ID.
+Flags: `--confirm` Resume protection
+```bash
+its rmm bitlocker resume WKS-9 --confirm
 ```
