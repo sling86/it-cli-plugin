@@ -44,6 +44,7 @@ its exo groups delete "Old DL" --confirm
 
 ### `its exo groups add-member <group> <member>`
 Add a member to a distribution group. Idempotent — already-a-member is a no-op.
+Flags: `--bypass-manager-check` Pass -BypassSecurityGroupManagerCheck. Needed for security groups with no manager (e.g. app access policy scope groups), else Exchange says only a manager can change them. Needs the Exchange admin role
 ```bash
 its exo groups add-member "All Finance" jane.smith@example.com --confirm
 its exo groups add-member "All Staff" jane.smith@example.com --confirm
@@ -52,7 +53,7 @@ its exo groups add-member "All Staff" jane.smith@example.com --json --confirm
 
 ### `its exo groups remove-member <group> <member>`
 Remove a member from a distribution group. Reverse of add-member. --confirm required.
-Flags: `--confirm` Required to remove the member
+Flags: `--confirm` Required to remove the member · `--bypass-manager-check` Pass -BypassSecurityGroupManagerCheck. Needed for security groups with no manager (e.g. app access policy scope groups), else Exchange says only a manager can change them. Needs the Exchange admin role
 ```bash
 its exo groups remove-member sales@example.com jo@example.com --confirm
 its exo groups remove-member "All Staff" jane.smith@example.com

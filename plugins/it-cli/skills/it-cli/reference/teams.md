@@ -32,13 +32,14 @@ its teams chats images 19:abc...@thread.v2 --since -1d --output ./teams-images -
 ```
 
 ### `its teams chats send <chat_id>`
-Send a message to one of your chats, as you. Pass a chat ID from `its teams chats`. Delegated-only, and needs the ChatMessage.Send scope — after granting it, run `its auth login` again or the cached token still won't carry it.
-Flags: `--message` Message text · `--message-file` Read the message from a UTF-8 file (use for long bodies — Windows command-line cap) · `--html` Treat the message as HTML, sent as-is. Without it, a multi-line message is converted for you: blank lines make paragraphs, '- ' lines make a bulleted list · `--mention` @mention chat members, comma-separated: email, full name or first name. Replaces '@Name' in the message, or goes at the start · `--reply-to` Reply with a quote of this message (its id from `chats messages`), like Teams' 'Reply with quote'. Your Notes chat (self) shows the quote as an empty box — Teams limitation · `--file` Attach a local file (up to 4 MB): uploaded to your OneDrive 'Microsoft Teams Chat Files' and shared read-only with the chat's members. Needs Files.ReadWrite · `--markdown` Treat the message as Markdown: # headings (h1-h3), **bold**, *italic*, ~~strike~~, `code`, ``` code blocks, [links](https://…), - and 1. lists (flat), > quotes, --- rules, | tables | · `--importance <normal|high|urgent>` Mark the message important — Teams shows a banner · `--subject` Subject line (Graph accepts it; Teams may not show it in chats) · `--card` Send an Adaptive Card from this JSON file. Buttons that open a URL work; Action.Submit does not (no bot to receive it). The message text, if any, goes above the card · `--image` Inline image(s) in the message body: a .png/.jpg/.gif path, comma-separated for several (4 MB each)
+Send a message to one of your chats, as you. Pass a chat ID from `its teams chats`. Several --message flags go out one by one with a human-like pause (no "typing…" indicator: Graph only offers that to bots). Delegated-only, and needs the ChatMessage.Send scope — after granting it, run `its auth login` again or the cached token still won't carry it.
+Flags: `--message` Message text. Give it more than once to send several messages in order, paced like a person typing (see --delay). --mention, --reply-to, --card, --image and --subject apply to the first only · `--delay` Seconds to wait between several --message sends (default: a typing time worked out from the next message's length, 2-20 s) · `--no-delay` Send several --message messages back to back · `--message-file` Read the message from a UTF-8 file (use for long bodies — Windows command-line cap) · `--html` Treat the message as HTML, sent as-is. Without it, a multi-line message is converted for you: blank lines make paragraphs, '- ' lines make a bulleted list · `--mention` @mention chat members, comma-separated: email, full name or first name. Replaces '@Name' in the message, or goes at the start · `--reply-to` Reply with a quote of this message (its id from `chats messages`), like Teams' 'Reply with quote'. Your Notes chat (self) shows the quote as an empty box — Teams limitation · `--file` Attach a local file (up to 4 MB): uploaded to your OneDrive 'Microsoft Teams Chat Files' and shared read-only with the chat's members. Needs Files.ReadWrite · `--markdown` Treat the message as Markdown: # headings (h1-h3), **bold**, *italic*, ~~strike~~, `code`, ``` code blocks, [links](https://…), - and 1. lists (flat), > quotes, --- rules, | tables | · `--importance <normal|high|urgent>` Mark the message important — Teams shows a banner · `--subject` Subject line (Graph accepts it; Teams may not show it in chats) · `--card` Send an Adaptive Card from this JSON file. Buttons that open a URL work; Action.Submit does not (no bot to receive it). The message text, if any, goes above the card · `--image` Inline image(s) in the message body: a .png/.jpg/.gif path, comma-separated for several (4 MB each)
 ```bash
 its teams chats send self --markdown --importance high --message-file update.md --confirm
 its teams chats send 19:abc...@thread.v2 --card card.json --message 'Approval needed' --confirm
 its teams chats send self --file evidence.pdf --message "for the file" --confirm
 its teams chats send 19:abc...@thread.v2 --message "on my way" --confirm
+its teams chats send 19:abc...@thread.v2 --message "morning" --message "got a sec?" --confirm
 its teams chats send 19:abc...@thread.v2 --mention enrique --message-file update.txt --confirm
 its teams chats send 19:abc...@thread.v2 --reply-to 1790767448630 --message "agreed" --confirm
 its teams chats send 19:abc...@thread.v2 --html --message-file note.html --confirm
@@ -196,6 +197,49 @@ Flags: `--user` User principal name: show their effective policy and assignments
 ```bash
 its teams policies meeting --ai
 its teams policies meeting --user jo@example.com --ai
+```
+
+## app-access
+
+### `its teams app-access`
+Teams application access policies and the app ids each one allows. App-only Graph calls to /users/{id}/onlineMeetings and transcripts need this policy as well as the app roles. Needs the Teams admin certificate app. Read-only.
+```bash
+its teams app-access list --ai
+```
+
+### `its teams app-access create <name>`
+Create an application access policy for one or more app ids. It does nothing until you grant it. Refuses if the name exists. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then.
+Flags: `--app-ids` Comma list of app (client) id GUIDs · `--description` Free text · `--confirm` Required to make the change; without it you get a preview
+```bash
+its teams app-access create meetings-reader --app-ids 00000000-0000-0000-0000-000000000000 --description "Transcript reader" --confirm
+```
+
+### `its teams app-access add-app <name>`
+Add one app id to an existing policy, keeping the ones it has. Anyone already granted the policy gets the new app too. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then.
+Flags: `--app-id` App (client) id GUID · `--confirm` Required to make the change; without it you get a preview
+```bash
+its teams app-access add-app meetings-reader --app-id 00000000-0000-0000-0000-000000000000 --confirm
+```
+
+### `its teams app-access grant <name>`
+Grant a policy to users, or tenant-wide with --global. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then.
+Flags: `--user` Comma list of UPNs · `--global` Tenant-wide: every user without their own policy · `--confirm` Required to make the change; without it you get a preview
+```bash
+its teams app-access grant meetings-reader --user jo@example.com --confirm
+```
+
+### `its teams app-access revoke`
+Remove a user's (or the global) application access policy assignment. Grant with a null policy; the policy itself stays.
+Flags: `--user` Comma list of UPNs · `--global` Clear the tenant-wide assignment · `--confirm` Required to make the change; without it you get a preview
+```bash
+its teams app-access revoke --user jo@example.com --confirm
+```
+
+### `its teams app-access test <upn>`
+Is this app covered for this user? Reads the user's application access policy and the policies' app ids. A user policy overrides the global one. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then. Read-only.
+Flags: `--app-id` App (client) id GUID
+```bash
+its teams app-access test jo@example.com --app-id 00000000-0000-0000-0000-000000000000 --ai
 ```
 
 ## Gotchas

@@ -2,12 +2,12 @@
 
 > Auto-generated from the live command definitions. Do not edit by hand.
 
-**24 providers** · **278 resources** · **1034 commands**. Pick a provider for its full command list.
+**24 providers** · **282 resources** · **1046 commands**. Pick a provider for its full command list.
 
 | Provider | Alias | Resources | Commands |
 |----------|-------|-----------|----------|
 | [Tactical RMM](./rmm.md) | `rmm` | 21 | 92 |
-| [Entra ID](./entra.md) | `entra` | 24 | 139 |
+| [Entra ID](./entra.md) | `entra` | 26 | 142 |
 | [Dokploy](./dokploy.md) | `dokploy` | 25 | 126 |
 | [Bitwarden](./bw.md) | `bw` | 17 | 72 |
 | [SharePoint](./sp.md) | `sp` | 12 | 59 |
@@ -18,7 +18,7 @@
 | [Intune](./intune.md) | `intune` | 24 | 71 |
 | [UniFi Protect](./protect.md) | `protect` | 10 | 16 |
 | [Power BI](./pbi.md) | `pbi` | 9 | 30 |
-| [Power Platform](./pa.md) | `pa` | 4 | 13 |
+| [Power Platform](./pa.md) | `pa` | 5 | 16 |
 | [Cloudflare](./cf.md) | `cf` | 5 | 16 |
 | [PeopleHR](./hr.md) | `hr` | 11 | 22 |
 | [Factory attendance](./attendance.md) | `attendance` | 5 | 5 |
@@ -27,7 +27,7 @@
 | [GitHub](./gh.md) | `gh` | 2 | 6 |
 | [Outlook](./outlook.md) | `outlook` | 12 | 53 |
 | [Microsoft 365 Health](./m365.md) | `m365` | 2 | 3 |
-| [Teams](./teams.md) | `teams` | 7 | 24 |
+| [Teams](./teams.md) | `teams` | 8 | 30 |
 | [Yodeck](./yodeck.md) | `yodeck` | 2 | 3 |
 | [Purview](./purview.md) | `purview` | 2 | 2 |
 

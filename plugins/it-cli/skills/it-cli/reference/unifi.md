@@ -284,7 +284,7 @@ its unifi wlans toggle <wlan-id> --enable --confirm
 
 ### `its unifi wlans password <wlan_id>`
 Update WiFi password for an SSID. Rotate a PSK / passphrase. Disconnects every client on the SSID — use --confirm.
-Flags: `--passphrase` New WiFi passphrase · `--site` Site name override · `--confirm` Confirm the PSK rotation
+Flags: `--passphrase` New WiFi passphrase (prefer --passphrase-file) · `--passphrase-file` Read the new WiFi passphrase from a file · `--site` Site name override · `--confirm` Confirm the PSK rotation
 ```bash
 its unifi wlans password 6f2a9c14 --passphrase "new-passphrase-here" --confirm
 its unifi wlans list

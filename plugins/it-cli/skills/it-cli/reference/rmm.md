@@ -58,7 +58,7 @@ its rmm agents reboot c3e5f1a7-... --confirm
 ```
 
 ### `its rmm agents update <agent>`
-Update the Tactical RMM agent software itself (not Windows updates — that is `rmm updates`) on one or more agents. Takes hostnames, usernames or agent IDs. Without --confirm it only previews. The server decides the target version and skips agents already on it; the update runs in the background, so check `agents get` for the new version after a few minutes.
+Update the Tactical RMM agent software itself (not Windows updates — that is `rmm updates`) on one or more agents. Takes exact hostnames or agent IDs. Without --confirm it only previews. The server decides the target version and skips agents already on it; the update runs in the background, so check `agents get` for the new version after a few minutes.
 Flags: `--confirm` Queue the update (without it, preview only)
 ```bash
 its rmm agents update WKS-9 WKS-10
@@ -122,11 +122,13 @@ its rmm agents wake c3e5f1a7-... --confirm
 ```
 
 ### `its rmm agents edit <agent>`
-Reassign an agent's client/site or update description (PUT /agents/{id}/).
-Flags: `--client` Client name or ID to move the agent into · `--site` Site name or ID to move the agent into (must belong to --client if both given) · `--description` New description text
+Reassign an agent's client/site, update description, or set its automation policy / policy inheritance (PUT /agents/{id}/).
+Flags: `--policy` Automation policy ID to assign, or 'none' to clear it · `--block-inheritance` Stop this agent inheriting the site/client policy · `--no-block-inheritance` Let this agent inherit the site/client policy again · `--client` Client name or ID to move the agent into · `--site` Site name or ID to move the agent into (must belong to --client if both given) · `--description` New description text
 ```bash
 its rmm agents edit WKS-9 --client "Acme" --site "Head Office" --confirm
 its rmm agents edit WKS-9 --description "Finance workstation" --confirm
+its rmm agents edit WKS-9 --policy 3 --confirm
+its rmm agents edit WKS-9 --policy none --block-inheritance --confirm
 its rmm agents edit OFFICE-PC-01 --site <site-id> --confirm
 its rmm agents edit OFFICE-PC-01 --description "Marketing — Jane's desk" --confirm
 ```
@@ -492,8 +494,9 @@ its rmm checks create OFFICE-PC-01 --script <script-id> --interval 600 --json --
 
 ### `its rmm checks edit [agent]`
 Retune an existing check without delete+recreate — change interval, severity, fail-count, or thresholds. PUT is partial, so only the flags you pass change. Works on POLICY checks too: they are edited by --check id, so the agent is optional (find policy check ids via `its rmm policies checks <id>`).
-Flags: `--check` Check ID to edit · `--severity <error|warning|info>` Alert severity · `--fails` Failures before alert · `--interval` Run interval seconds · `--error` Error threshold % (diskspace/cpuload/memory) · `--warning` Warning threshold % (diskspace/cpuload/memory) · `--timeout` Script check: timeout seconds · `--args` Script check: comma-separated script args (replaces existing) · `--email-alert` Send an email when this check fails · `--text-alert` Send an SMS when this check fails · `--dashboard-alert` Raise a dashboard alert when this check fails · `--alert-template` Alert template ID to attach
+Flags: `--check` Check ID to edit · `--severity <error|warning|info>` Alert severity · `--fails` Failures before alert · `--interval` Run interval seconds · `--error` Error threshold % (diskspace/cpuload/memory) · `--warning` Warning threshold % (diskspace/cpuload/memory) · `--timeout` Script check: timeout seconds · `--args` Script check: comma-separated script args (replaces existing) · `--script` Script check: script ID to point the check at (refused on other check types) · `--email-alert` Send an email when this check fails · `--text-alert` Send an SMS when this check fails · `--dashboard-alert` Raise a dashboard alert when this check fails · `--alert-template` Alert template ID to attach
 ```bash
+its rmm checks edit --check 7 --script 42 --confirm
 its rmm checks edit OFFICE-PC --check 7 --warning 60 --error 80 --confirm
 its rmm checks edit OFFICE-PC --check 7 --severity warning --fails 3 --confirm
 its rmm checks edit OFFICE-PC --check 7 --timeout 300 --args -Verbose,-Force --confirm

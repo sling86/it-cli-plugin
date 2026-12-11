@@ -1,8 +1,37 @@
 # Entra ID (`entra`)
 
-Microsoft Entra ID (Azure AD) identity management — users, groups, licences, roles, sign-ins, security, directory, onboarding.
+Microsoft Entra ID (Azure AD) identity management — users, groups, licences, roles, sign-ins, security, directory, onboarding, Microsoft 365 service health, message centre.
 
 > Auto-generated reference. Configure: `its entra setup`. For a command you can name, prefer live help `its entra <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+
+## health
+
+### `its entra health overview`
+Per-service health status across the tenant (Exchange, SharePoint, Teams, etc). The fast 'is it us or Microsoft?' check.
+```bash
+its entra health overview
+its entra health overview --filter status=degradation
+```
+
+### `its entra health issues`
+Service incidents and advisories. Use --active to hide resolved ones, --service to scope to one service.
+Flags: `--service` Filter by exact service name (e.g. Exchange Online) · `--active` Only unresolved issues
+```bash
+its entra health issues
+its entra health issues --active
+its entra health issues --service "Exchange Online"
+```
+
+## messages
+
+### `its entra messages`
+Message-centre posts — planned changes, new features, action-required items. Use --days to show only recent posts.
+Flags: `--days` Only posts modified in the last N days
+```bash
+its entra messages
+its entra messages --days 30
+its entra messages list --days 30
+```
 
 ## users
 
@@ -89,7 +118,7 @@ its entra users invite contractor@vendor.com --no-email --redirect "https://myap
 
 ### `its entra users create`
 Create a new user. Idempotent on duplicate names — use update/edit to mutate an existing record.
-Flags: `--displayName` Display name · `--upn` User principal name · `--password` Initial password · `--jobTitle` Job title · `--department` Department · `--company` Company name · `--office` Office location · `--usage` Usage location (e.g. GB)
+Flags: `--displayName` Display name · `--upn` User principal name · `--password` Initial password (prefer --password-file) · `--password-file` Read the initial password from a file · `--jobTitle` Job title · `--department` Department · `--company` Company name · `--office` Office location · `--usage` Usage location (e.g. GB)
 ```bash
 its entra users create --displayName "Jane Smith" --upn jane.smith@example.com --department Finance --confirm
 its entra users create --upn jane.smith@example.com --displayName "Jane Smith" --password "TempP@ss!" --confirm
@@ -140,7 +169,7 @@ its entra users revoke-sessions jane.smith@example.com
 
 ### `its entra users set-password <id>`
 Set a user's password (requires --confirm). The calling principal needs Password Administrator / User Administrator — app-only User.ReadWrite.All returns 403. Add --force-change to require a reset at next sign-in.
-Flags: `--password` New password · `--force-change` Force a password change at next sign-in · `--confirm` Confirm the password set
+Flags: `--password` New password (prefer --password-file) · `--password-file` Read the new password from a file · `--force-change` Force a password change at next sign-in · `--confirm` Confirm the password set
 ```bash
 its entra users set-password jane.smith@example.com --password '<generated>' --force-change --confirm
 ```
@@ -162,7 +191,7 @@ its entra users transfer jane.smith@example.com --new-upn jane.smith@newco.examp
 
 ### `its entra users reinstate <id>`
 Reverse a recent offboarding (requires --confirm): re-enable the account, optionally reset the password, and replay the directory audit log from the last N minutes to re-add removed group memberships. Licence removals are reported (re-assign manually).
-Flags: `--from-audit-minutes` Audit window to replay group re-adds from (default 60) · `--password` Also set a new password · `--force-change` Force password change at next sign-in (with --password) · `--confirm` Confirm the reinstate
+Flags: `--from-audit-minutes` Audit window to replay group re-adds from (default 60) · `--password` Also set a new password (prefer --password-file) · `--password-file` Read the new password from a file · `--force-change` Force password change at next sign-in (with --password) · `--confirm` Confirm the reinstate
 ```bash
 its entra users reinstate jane.smith@example.com --from-audit-minutes 120 --confirm
 ```

@@ -41,8 +41,15 @@ its pa flows get <flow-id> --environment <env-id>
 List a flow's owners/co-owners (ACL entries). Each entry's `aclId` is the id used to remove it — not the principal's object id.
 Flags: `--environment` Environment id (required)
 
+### `its pa flows export <flow_id>`
+Save a flow's full definition (read-only) as JSON, as a backup before delete. Written with mode 0600 (a definition can hold inline secrets). Refuses to overwrite a file unless --force.
+Flags: `--environment` Environment id (required) · `--out` File to write (required) · `--force` Overwrite an existing file
+```bash
+its pa flows export 8f1c2d3e-... --environment Default-1a2b3c4d --out weekly-calls.json
+```
+
 ### `its pa flows stop <flow_id>`
-Turn a flow off (admin). Stop the resource. Use --confirm if the action is destructive.
+Turn a flow off (admin). Microsoft's stop call re-saves the flow, so it fails (401) when the flow's connections are dead, e.g. a leaver's disabled account; there is no admin call that stops it without the re-save. Move the flow to a live connection first (`its pa connections list --owner <upn>`, `its pa connrefs set`), or delete it (`its pa flows export` keeps a backup).
 Flags: `--environment` Environment id (required)
 ```bash
 its pa flows stop 8f1c2d3e-... --environment Default-1a2b3c4d --confirm
@@ -103,9 +110,24 @@ its pa apps get "Stock Take"
 ## connections
 
 ### `its pa connections`
-List connections in an environment. Surfaces the most common fields; pass --json for raw shape.
-Flags: `--environment` Environment id (required)
+List connections (read-only): connector, display name, created by, status (Connected/Error). Defaults to every environment you can see; --owner <upn> shows one person's connections, e.g. a leaver's dead ones.
+Flags: `--environment` Limit to one environment (default: all) · `--owner` Only connections created by this UPN or email · `--status <Connected|Error>` Only connections with this status
 ```bash
+its pa connections list --owner jane.smith@example.com
+its pa connections list --environment Default-1a2b3c4d --status Error
 its pa connections --environment <env-id>
 its pa connections --environment <env-id> --watch
+```
+
+## connrefs
+
+### `its pa connrefs`
+List connection references (Dataverse) in an environment (read-only): the connection each solution-aware flow points at. Needs a Dataverse database and the caller to have a Dataverse user there.
+Flags: `--environment` Environment id (required)
+
+### `its pa connrefs set <reference_id>`
+Point a connection reference at a different, existing connection (Dataverse). Use it to move a solution-aware flow off a leaver's connection. Find the new connection id with `its pa connections list`. Needs --confirm; without it you get a preview. It cannot create a connection: a user's first connection needs their own interactive consent in the portal.
+Flags: `--environment` Environment id (required) · `--connection` Id of the connection to use (required) · `--confirm` Required to make the change
+```bash
+its pa connrefs set 3b1c... --environment Default-1a2b3c4d --connection shared-office365-... --confirm
 ```
