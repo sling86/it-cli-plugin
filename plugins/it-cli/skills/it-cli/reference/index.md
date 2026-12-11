@@ -2,7 +2,7 @@
 
 > Auto-generated from the live command definitions. Do not edit by hand.
 
-**21 providers** · **276 resources** · **1047 commands**. Pick a provider for its full command list.
+**21 providers** · **277 resources** · **1056 commands**. Pick a provider for its full command list.
 
 | Provider | Alias | Resources | Commands |
 |----------|-------|-----------|----------|
@@ -15,7 +15,7 @@
 | [Wrike](./wrike.md) | `wrike` | 17 | 66 |
 | [Azure CLI](./az.md) | `az` | 14 | 30 |
 | [Exchange Online](./exo.md) | `exo` | 19 | 95 |
-| [Intune](./intune.md) | `intune` | 24 | 71 |
+| [Intune](./intune.md) | `intune` | 24 | 78 |
 | [UniFi Protect](./protect.md) | `protect` | 10 | 16 |
 | [Power BI](./pbi.md) | `pbi` | 9 | 30 |
 | [Power Platform](./pa.md) | `pa` | 5 | 16 |
@@ -24,7 +24,7 @@
 | [Business Central](./bc.md) | `bc` | 11 | 40 |
 | [Docs UI](./docs.md) | `docs` | 5 | 5 |
 | [Outlook](./outlook.md) | `outlook` | 12 | 53 |
-| [Teams](./teams.md) | `teams` | 8 | 32 |
+| [Teams](./teams.md) | `teams` | 9 | 34 |
 | [Yodeck](./yodeck.md) | `yodeck` | 2 | 3 |
 | [Purview](./purview.md) | `purview` | 2 | 2 |
 

@@ -155,6 +155,24 @@ its intune win32-apps upload ./7zip.intunewin --name "7-Zip" --install-cmd "msie
 its intune win32-apps upload ./app.intunewin --name "App" --install-cmd "setup.exe /s" --uninstall-cmd "uninstall.exe /s" --detect-file "C:\Program Files\App\app.exe" --confirm
 ```
 
+### `its intune win32-apps update-package <app> <file>`
+Replace the package on an existing Win32 app: new content version, upload, commit, then point the app at it. Install/uninstall commands, detection and assignments are left alone unless you pass --install-cmd / --uninstall-cmd. <app> is the id or exact name. Previews without --confirm (no uploads). If the upload fails the app stays on its old version. Reads back and reports verified.
+Flags: `--version` New displayVersion · `--install-cmd` New install command line · `--uninstall-cmd` New uninstall command line · `--confirm` Upload and switch the app to the new package
+```bash
+its intune win32-apps update-package CrowdStrike ./falcon.intunewin --version 7.18 --dry-run
+```
+
+### `its intune win32-apps set-requirements <app>`
+Change requirement fields on a Win32 app. Reads the app first and sends only the fields you give (--min-os release like 1607 or 21H2; --arch x64, x86, arm64 or a comma list; --min-disk-mb; --min-memory-mb). Shows before and after; without --confirm it only previews. Reads back and reports verified.
+Flags: `--min-os` Minimum Windows release, e.g. 1607, 21H2 · `--arch` Architectures: x64, x86, arm64 or a comma list · `--min-disk-mb` Minimum free disk space (MB) · `--min-memory-mb` Minimum memory (MB) · `--confirm` Apply the change
+```bash
+its intune win32-apps set-requirements CrowdStrike --min-os 21H2 --arch x64,arm64 --confirm
+```
+
+### `its intune win32-apps status <app>`
+Per-device install status for a Win32 app: device, user, state, detail, error code. --failed shows failures only. Uses the Intune reports API (the app's deviceStatuses collection is deprecated).
+Flags: `--failed` Only devices where the install failed
+
 ## scripts
 
 ### `its intune scripts`
@@ -464,6 +482,22 @@ Flags: `--platform <android|androidForWork|ios|windows|windowsMobile|mac>` Platf
 its intune enrolment set-restriction "All users and all devices" --platform androidForWork --block-personal true --confirm
 ```
 
+### `its intune enrolment create-restriction`
+Create an enrolment restriction. --type platform (one platform: --platform, --block-platform, --block-personal) or --type limit (--limit 1-15 devices per user). New ones start unassigned; use assign-restriction. Priority is set with --priority (setPriority call after create; otherwise Intune puts it last). Previews without --confirm; reads back after.
+Flags: `--name` Display name · `--description` Description · `--type <platform|limit>` Restriction type · `--platform <android|androidForWork|ios|windows|mac|linux>` Platform (type platform) · `--block-platform <true|false>` Block the whole platform (default false) · `--block-personal <true|false>` Block personally-owned devices (default false) · `--limit` Devices per user, 1-15 (type limit) · `--priority` Priority, 1 is highest · `--confirm` Create it
+```bash
+its intune enrolment create-restriction --name "Block personal iOS" --type platform --platform ios --block-personal true --confirm
+its intune enrolment create-restriction --name "5 devices" --type limit --limit 5 --confirm
+```
+
+### `its intune enrolment assign-restriction <config>`
+Assign an enrolment restriction to one or more groups (--group, repeatable or comma-separated), or take groups off with --remove. Graph's assign call replaces the whole list, so this reads the current assignments, merges your change and sends the full list. Previews the final list without --confirm; reads back after. --priority also sets priority.
+Flags: `--group` Group id or exact name (repeat or comma-separate) · `--remove` Remove the group(s) instead of adding · `--priority` Also set priority, 1 is highest · `--confirm` Apply the change
+```bash
+its intune enrolment assign-restriction "Block personal iOS" --group "All Staff" --confirm
+its intune enrolment assign-restriction "Block personal iOS" --group "All Staff" --remove --confirm
+```
+
 ## update-rings
 
 ### `its intune update-rings`
@@ -494,6 +528,12 @@ its intune update-rings assign "Pilot ring" --group "Pilot PCs" --confirm
 its intune update-rings assign "Pilot ring" --group "Finance PCs" --exclude --confirm
 ```
 
+### `its intune update-rings device <device>`
+Read-only: which Windows Update ring(s) and feature/quality update profiles apply to one PC, with state and a one-line why. Says what it couldn't determine.
+```bash
+its intune update-rings device PC-0123
+```
+
 ## filters
 
 ### `its intune filters`
@@ -506,6 +546,13 @@ its intune filters list
 Show one assignment filter by id or exact name, including its rule. Read-only.
 ```bash
 its intune filters get "Windows - Autopilot"
+```
+
+### `its intune filters update <filter>`
+Change an assignment filter's --rule, --name or --description. A new rule is checked with Graph's validateFilter first and refused if invalid. Previews before→after without --confirm; reads back after. Which apps and policies use the filter is not shown (no cheap way to get it): check the Intune portal's filter report before widening or narrowing a rule.
+Flags: `--rule` New rule expression · `--name` New display name · `--description` New description · `--confirm` Apply the change
+```bash
+its intune filters update "Windows - Autopilot" --rule '(device.model -startsWith "Latitude")' --confirm
 ```
 
 ## graph
