@@ -2,12 +2,12 @@
 
 Exchange Online — distribution groups, shared mailboxes, permissions, mail flow rules, accepted domains.
 
-> Auto-generated reference. Configure: `its exo setup`. For a command you can name, prefer live help `its exo <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its exo setup`. For a command you can name, prefer live help `its docs show "exo <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## groups
 
 ### `its exo groups`
-List all distribution groups. Surfaces the most common fields; pass --json for raw shape.
+List all distribution groups.
 ```bash
 its exo groups
 its exo groups --watch
@@ -70,7 +70,7 @@ its exo mailboxes set-inbox-rule accounts@example.com "Invoices" --move-to Archi
 ```
 
 ### `its exo mailboxes`
-List mailboxes (optionally filtered by type). Surfaces the most common fields; pass --json for raw shape.
+List mailboxes (optionally filtered by type).
 Flags: `--type <UserMailbox|SharedMailbox|RoomMailbox|EquipmentMailbox>` Mailbox type filter
 ```bash
 its exo mailboxes
@@ -85,7 +85,7 @@ its exo mailboxes get jane.smith@example.com
 ```
 
 ### `its exo mailboxes stats <mailbox>`
-Get mailbox size and item statistics. Aggregated statistics — counts, totals, percentiles.
+Get mailbox size and item statistics.
 ```bash
 its exo mailboxes stats jane.smith@example.com
 ```
@@ -135,6 +135,9 @@ its exo mailboxes forwarding jane.smith@example.com
 
 ### `its exo mailboxes inbox-rules <mailbox>`
 List server-side inbox rules for one mailbox, including forwarding, redirect and delete actions.
+```bash
+its exo mailboxes inbox-rules jane.smith@example.com
+```
 
 ### `its exo mailboxes remove-inbox-rule <mailbox> <rule>`
 Delete one exact server-side inbox rule from a mailbox. Refuses ambiguous names and verifies removal. --confirm required; --dry-run looks the rule up and shows it without removing anything. Microsoft documents that Remove-InboxRule also removes client-side Outlook rules on the mailbox; those can't be listed here, so can't be backed up from this output.
@@ -218,6 +221,9 @@ its exo mailboxes archive enable jo@example.com --confirm
 
 ### `its exo mailboxes retention-policy <mailbox>`
 Show the mailbox's assigned MRM retention policy (also shown by mailboxes archive).
+```bash
+its exo mailboxes retention-policy jane.smith@example.com
+```
 
 ### `its exo mailboxes set-retention-policy <mailbox> <policy>`
 Assign an existing MRM retention policy. Previews without --confirm; reads back after the write.
@@ -239,7 +245,7 @@ its exo inbox-rules set accounts@example.com "Invoices" --move-to Archive
 ## rules
 
 ### `its exo rules`
-List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape.
+List mail flow (transport) rules.
 ```bash
 its exo rules
 its exo rules --watch
@@ -289,7 +295,7 @@ its exo rules enable "Block external forward" --confirm
 ## transport-rules
 
 ### `its exo transport-rules`
-List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape.
+List mail flow (transport) rules.
 ```bash
 its exo transport-rules
 ```
@@ -332,7 +338,7 @@ its exo transport-rules enable "Block external forward" --confirm
 ## domains
 
 ### `its exo domains`
-List accepted email domains. Surfaces the most common fields; pass --json for raw shape.
+List accepted email domains.
 ```bash
 its exo domains
 its exo domains --watch
@@ -341,10 +347,16 @@ its exo domains --watch
 ## dkim
 
 ### `its exo dkim`
-List DKIM signing config for every domain. Pass --json for raw shape.
+List DKIM signing config for every domain.
+```bash
+its exo dkim
+```
 
 ### `its exo dkim get <domain>`
 Get DKIM signing config for a domain (Enabled, Status, selector key sizes, RotateOnDate).
+```bash
+its exo dkim get example.com
+```
 
 ### `its exo dkim rotate <domain>`
 Rotate the DKIM signing key for a domain (Rotate-DkimSigningConfig). Mutation — requires --confirm.
@@ -370,7 +382,7 @@ its exo dkim disable example.com --confirm
 ## trace
 
 ### `its exo trace`
-Search message trace (last N days). Surfaces the most common fields; pass --json for raw shape.
+Search message trace (last N days).
 Flags: `--sender` Sender email address · `--recipient` Recipient email address · `--subject` Subject contains (case-insensitive) · `--days` Number of days to search back
 ```bash
 its exo trace --sender jane.smith@example.com --days 1
@@ -394,6 +406,9 @@ its exo trace historical --sender jane.smith@example.com --days 30 --notify jane
 
 ### `its exo trace historical-status <job-id>`
 Poll a historical search job (Get-HistoricalSearch). FileUrl is populated once Status is Done.
+```bash
+its exo trace historical-status 3f2a9c1e-5b7d-4e8a-9c2f-1a2b3c4d5e6f
+```
 
 ## autoreply
 
@@ -573,9 +588,15 @@ its exo audit search --text "Payroll 2026" --since 90d
 
 ### `its exo sharing-policies`
 List sharing policies with the external domains and levels each allows.
+```bash
+its exo sharing-policies
+```
 
 ### `its exo sharing-policies get <name>`
 One sharing policy: its domains and levels, plus every mailbox that uses it (slow — scans all mailboxes).
+```bash
+its exo sharing-policies get "Default Sharing Policy"
+```
 
 ### `its exo sharing-policies create <name>`
 Create a sharing policy for one external domain. Assign it to a single mailbox with `sharing-policies assign` rather than widening the default policy.
@@ -603,9 +624,16 @@ its exo sharing-policies assign "Jo - contoso" --mailbox jo@example.com --confir
 ### `its exo quarantine`
 List quarantined messages (read-only). Default last 7 days, max 30.
 Flags: `--days` How many days back (1-30, default 7) · `--type <Bulk|HighConfPhish|Malware|Phish|Spam|SPOMalware|TransportRule>` Quarantine reason: Bulk|HighConfPhish|Malware|Phish|Spam|SPOMalware|TransportRule · `--recipient` Only mail to this address · `--sender` Only mail from this address
+```bash
+its exo quarantine
+its exo quarantine --type Phish --recipient jane.smith@example.com --days 30
+```
 
 ### `its exo quarantine get <identity>`
 One quarantined message in full (read-only).
+```bash
+its exo quarantine get "<identity from quarantine list>"
+```
 
 ### `its exo quarantine release <identity>`
 Release a quarantined message to one recipient (--user) or all original recipients (--all). Shows the message without --confirm. Malware and high-confidence phish need --allow-dangerous as well.
@@ -619,6 +647,10 @@ its exo quarantine release <id> --user jo@example.com --confirm
 ### `its exo allowblock`
 Tenant Allow/Block List entries of one type (read-only).
 Flags: `--type <Sender|Url|FileHash|IP>` List type: Sender|Url|FileHash|IP
+```bash
+its exo allowblock --type Sender
+its exo allowblock --type Url
+```
 
 ### `its exo allowblock add <entry>`
 Add a Tenant Allow/Block List entry. Expires in 30 days unless --days or --no-expiry. Preview without --confirm.
@@ -666,6 +698,9 @@ its exo outbound-spam update Default --recipient-limit-external 500 --action Blo
 
 ### `its exo remote-domains`
 Remote domain settings (auto-forward, auto-reply, OOF types). Read-only; use remote-domains set to change one.
+```bash
+its exo remote-domains
+```
 
 ### `its exo remote-domains set <domain>`
 Change a remote domain (Set-RemoteDomain). Only the flags you give are changed. Preview without --confirm; reads the domain back after. --auto-forward on lets users forward mail to that domain, so check the outbound spam policy too.

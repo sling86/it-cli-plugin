@@ -2,7 +2,7 @@
 
 PeopleHR — bulk employee directory, upcoming and recent starters/leavers, per-employee timesheets (explicit IN/OUT pairs), booked holiday, sickness, other authorised leave and lateness, plus `drift detect` / `drift apply` to keep Entra ID in step with HR. A bulk-read scoped key denies single-record employee endpoints and bulk leave reads, so employee lookups go through the bulk list with a client-side filter, and leave is fetched one person at a time.
 
-> Auto-generated reference. Configure: `its hr setup`. For a command you can name, prefer live help `its hr <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its hr setup`. For a command you can name, prefer live help `its docs show "hr <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## drift
 
@@ -110,7 +110,7 @@ its hr query "Attendance Export"
 ## employees
 
 ### `its hr employees`
-List all employees. Surfaces the most common fields; pass --json for raw shape.
+List all employees.
 Flags: `--leavers` Include employees who have left
 ```bash
 its hr employees
@@ -133,7 +133,7 @@ its hr employees get <employee-id>
 ## starters
 
 ### `its hr starters`
-Upcoming starters — employees with StartDate in the future. Surfaces the most common fields; pass --json for raw shape.
+Upcoming starters — employees with StartDate in the future.
 Flags: `--days` Window in days (default 30)
 ```bash
 its hr starters

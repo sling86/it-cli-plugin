@@ -2,12 +2,12 @@
 
 Bitwarden vault — search items, get passwords, browse folders.
 
-> Auto-generated reference. Configure: `its bw setup`. For a command you can name, prefer live help `its bw <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its bw setup`. For a command you can name, prefer live help `its docs show "bw <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## items
 
 ### `its bw items`
-List all vault items. Surfaces the most common fields; pass --json for raw shape.
+List all vault items.
 Flags: `--type` Filter by type (login/note/card/identity/ssh-key) · `--folder` Filter by folder name · `--favourite` Show only favourites · `--organisation` Organisation name or ID · `--collection` Collection name or ID · `--personal-only` Show only personal items · `--vault` Named vault profile (omit for default)
 ```bash
 its bw items
@@ -196,7 +196,7 @@ its bw items import ./vault.json --confirm
 ## folders
 
 ### `its bw folders`
-List all vault folders. Surfaces the most common fields; pass --json for raw shape.
+List all vault folders.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw folders
@@ -302,7 +302,7 @@ its bw collections delete "" "IT/Old" --confirm
 ## password
 
 ### `its bw password <query>`
-Get the password for an item by search query. Surfaces the most common fields; pass --json for raw shape.
+Get the password for an item by search query.
 Flags: `--copy` Copy the secret to the OS clipboard instead of printing it. Auto-clears after --clear-after seconds. · `--clear-after` Seconds before the clipboard is wiped (0 disables). Only meaningful with --copy. · `--to-file` Write the secret to this path (created 0600 / owner-only) instead of printing it. Unlike --copy this needs no terminal or clipboard tool, so it works headless — the sanctioned way to hand a secret to another command. · `--vault` Named vault profile (omit for default)
 ```bash
 its bw password "server-login" --include-secrets
@@ -315,7 +315,7 @@ its bw password "server-login" --watch
 ## profile
 
 ### `its bw profile`
-Show vault profile information. Surfaces the most common fields; pass --json for raw shape.
+Show vault profile information.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw profile
@@ -325,7 +325,7 @@ its bw profile --watch
 ## dashboard
 
 ### `its bw dashboard`
-Vault summary statistics. Surfaces the most common fields; pass --json for raw shape.
+Vault summary statistics.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw dashboard
@@ -335,7 +335,7 @@ its bw dashboard --watch
 ## pin
 
 ### `its bw pin reset`
-Change the PIN used to encrypt the master password. Drop the resource's state — use --confirm.
+Change the PIN used to encrypt the master password. Requires --confirm.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw pin reset --confirm
@@ -360,7 +360,7 @@ its bw session lock
 ```
 
 ### `its bw session`
-Check if a vault session is active. Surfaces the most common fields; pass --json for raw shape.
+Check if a vault session is active.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw session list
@@ -377,7 +377,7 @@ its bw session serve --port 8087
 ## vaults
 
 ### `its bw vaults`
-List configured vault profiles. Surfaces the most common fields; pass --json for raw shape.
+List configured vault profiles.
 ```bash
 its bw vaults
 its bw vaults --watch
@@ -412,14 +412,14 @@ its bw audit --watch
 ```
 
 ### `its bw audit weak`
-Find logins with weak passwords. Identifies weak passwords; pair with `bw audit reused`.
+Find logins with weak passwords. Pair with `bw audit reused`.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw audit weak
 ```
 
 ### `its bw audit reused`
-Find passwords reused across multiple logins. Identifies passwords shared across multiple items.
+Find passwords reused across multiple logins.
 Flags: `--vault` Named vault profile (omit for default)
 ```bash
 its bw audit reused
@@ -482,7 +482,7 @@ its bw generate passphrase --words 4 --separator . --capitalise --include-number
 ## sends
 
 ### `its bw sends`
-List your Bitwarden Sends with their share URLs. Surfaces the most common fields; pass --json for raw shape.
+List your Bitwarden Sends with their share URLs.
 Flags: `--search` Filter by name or notes · `--vault` Named vault profile (omit for default)
 ```bash
 its bw sends list

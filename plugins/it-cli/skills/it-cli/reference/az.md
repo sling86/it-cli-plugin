@@ -2,12 +2,12 @@
 
 Azure CLI — subscriptions, VMs, storage, Key Vault, networking, web apps, costs.
 
-> Auto-generated reference. Configure: `its az setup`. For a command you can name, prefer live help `its az <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its az setup`. For a command you can name, prefer live help `its docs show "az <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## account
 
 ### `its az account`
-List all Azure subscriptions. Surfaces the most common fields; pass --json for raw shape.
+List all Azure subscriptions.
 ```bash
 its az account
 its az account --watch
@@ -29,7 +29,7 @@ its az account set <sub-id> --confirm
 ## groups
 
 ### `its az groups`
-List resource groups. Surfaces the most common fields; pass --json for raw shape.
+List resource groups.
 Flags: `--subscription` Subscription name or ID
 ```bash
 its az groups
@@ -39,7 +39,7 @@ its az groups --watch
 ## resources
 
 ### `its az resources`
-List Azure resources. Surfaces the most common fields; pass --json for raw shape.
+List Azure resources.
 Flags: `--rg` Filter by resource group · `--type` Filter by resource type · `--subscription` Subscription name or ID
 ```bash
 its az resources
@@ -56,7 +56,7 @@ its az resources get /subscriptions/<sub>/resourceGroups/<rg>/...
 ## vm
 
 ### `its az vm`
-List virtual machines with power state. Surfaces the most common fields; pass --json for raw shape.
+List virtual machines with power state.
 Flags: `--rg` Resource group · `--subscription` Subscription
 ```bash
 its az vm
@@ -107,7 +107,7 @@ its az vm deallocate my-vm --rg my-rg
 ## storage
 
 ### `its az storage`
-List storage accounts. Surfaces the most common fields; pass --json for raw shape.
+List storage accounts.
 Flags: `--rg` Filter by resource group · `--subscription` Subscription
 ```bash
 its az storage
@@ -117,7 +117,7 @@ its az storage --watch
 ## keyvault
 
 ### `its az keyvault`
-List Key Vaults. Surfaces the most common fields; pass --json for raw shape.
+List Key Vaults.
 Flags: `--rg` Filter by resource group · `--subscription` Subscription
 ```bash
 its az keyvault
@@ -133,7 +133,7 @@ its az keyvault secrets my-kv
 ## nsg
 
 ### `its az nsg`
-List network security groups. Surfaces the most common fields; pass --json for raw shape.
+List network security groups.
 Flags: `--rg` Filter by resource group · `--subscription` Subscription
 ```bash
 its az nsg
@@ -150,7 +150,7 @@ its az nsg get my-nsg --rg my-rg
 ## vnet
 
 ### `its az vnet`
-List virtual networks. Surfaces the most common fields; pass --json for raw shape.
+List virtual networks.
 Flags: `--rg` Filter by resource group · `--subscription` Subscription
 ```bash
 its az vnet
@@ -167,7 +167,7 @@ its az vnet get my-vnet --rg my-rg
 ## webapp
 
 ### `its az webapp`
-List web apps. Surfaces the most common fields; pass --json for raw shape.
+List App Service web apps: name, resource group, state, default host name and kind.
 Flags: `--rg` Filter by resource group · `--subscription` Subscription
 ```bash
 its az webapp
@@ -202,7 +202,7 @@ its az cost summary --watch
 ## advisor
 
 ### `its az advisor`
-List Azure Advisor recommendations — surfaces cost, security, reliability and performance waste. Pass --json for raw shape.
+List Azure Advisor recommendations — surfaces cost, security, reliability and performance waste.
 Flags: `--category <Cost|Security|HighAvailability|Performance>` Filter by recommendation category · `--subscription` Subscription name or ID
 ```bash
 its az advisor list

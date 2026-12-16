@@ -2,12 +2,12 @@
 
 UniFi Network controller — devices, clients, WLANs, networks, firewall, events, alarms, vouchers.
 
-> Auto-generated reference. Configure: `its unifi setup`. For a command you can name, prefer live help `its unifi <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its unifi setup`. For a command you can name, prefer live help `its docs show "unifi <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## sites
 
 ### `its unifi sites`
-List all UniFi sites. Surfaces the most common fields; pass --json for raw shape.
+List all UniFi sites.
 Flags: `--site` Site name override
 ```bash
 its unifi sites
@@ -138,7 +138,7 @@ its unifi devices poe
 ## clients
 
 ### `its unifi clients`
-List online clients. Surfaces the most common fields; pass --json for raw shape.
+List online clients.
 Flags: `--filter <wired|wireless|all>` Filter by connection type · `--site` Site code, ID or friendly name · `--all-sites` Sweep every site and include the site on each row
 ```bash
 its unifi clients
@@ -254,7 +254,7 @@ its unifi guests unauthorise <mac> --json --confirm
 ## networks
 
 ### `its unifi networks`
-List networks and VLANs. Surfaces the most common fields; pass --json for raw shape.
+List networks and VLANs.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site and include the site on each row
 ```bash
 its unifi networks
@@ -264,7 +264,7 @@ its unifi networks --watch
 ## wlans
 
 ### `its unifi wlans`
-List WiFi SSIDs. Surfaces the most common fields; pass --json for raw shape.
+List WiFi SSIDs.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site and include the site on each row
 ```bash
 its unifi wlans
@@ -308,7 +308,7 @@ its unifi wlans password <wlan-id> --passphrase "new-password" --confirm
 ## firewall
 
 ### `its unifi firewall`
-List firewall rules. Surfaces the most common fields; pass --json for raw shape.
+List firewall rules.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site and include the site on each row
 ```bash
 its unifi firewall
@@ -325,7 +325,7 @@ its unifi firewall groups
 ## routes
 
 ### `its unifi routes`
-List static routes. Surfaces the most common fields; pass --json for raw shape.
+List static routes.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site and include the site on each row
 ```bash
 its unifi routes
@@ -384,7 +384,7 @@ its unifi ports --watch
 ## events
 
 ### `its unifi events`
-List recent events. Surfaces the most common fields; pass --json for raw shape.
+List recent events.
 Flags: `--hours` Look-back period in hours (default 24) · `--limit` Maximum number of events (default 50) · `--site` Site code, ID or friendly name · `--all-sites` Sweep every site
 ```bash
 its unifi events --hours 1
@@ -394,7 +394,7 @@ its unifi events --hours 1 --watch
 ## alarms
 
 ### `its unifi alarms`
-List alarms with archived status. Surfaces the most common fields; pass --json for raw shape.
+List alarms with archived status.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site
 ```bash
 its unifi alarms
@@ -418,7 +418,7 @@ its unifi alarms archive --confirm
 ## rogue
 
 ### `its unifi rogue`
-List detected rogue access points. Surfaces the most common fields; pass --json for raw shape.
+List detected rogue access points.
 Flags: `--hours` Look-back period in hours (default 24) · `--site` Site code, ID or friendly name · `--all-sites` Sweep every site
 ```bash
 its unifi rogue
@@ -428,7 +428,7 @@ its unifi rogue --watch
 ## vouchers
 
 ### `its unifi vouchers`
-List guest WiFi vouchers. Surfaces the most common fields; pass --json for raw shape.
+List guest WiFi vouchers.
 Flags: `--site` Site code, ID or friendly name · `--all-sites` Sweep every site
 ```bash
 its unifi vouchers

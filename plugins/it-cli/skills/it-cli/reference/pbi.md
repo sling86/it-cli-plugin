@@ -2,12 +2,12 @@
 
 Power BI Admin API — workspaces, reports, apps, licences, activity log.
 
-> Auto-generated reference. Configure: `its pbi setup`. For a command you can name, prefer live help `its pbi <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its pbi setup`. For a command you can name, prefer live help `its docs show "pbi <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## workspaces
 
 ### `its pbi workspaces`
-List Power BI workspaces (admin API). Surfaces the most common fields; pass --json for raw shape.
+List Power BI workspaces (admin API).
 Flags: `--top` Max results (default 5000)
 ```bash
 its pbi workspaces
@@ -49,7 +49,7 @@ its pbi workspaces remove-user <workspace-id> --user jane.smith@example.com --co
 ## reports
 
 ### `its pbi reports`
-List Power BI reports (all workspaces or --workspace <id>). Surfaces the most common fields; pass --json for raw shape.
+List Power BI reports (all workspaces or --workspace <id>).
 Flags: `--workspace` Limit to a single workspace ID
 ```bash
 its pbi reports
@@ -98,7 +98,7 @@ its pbi access --user jane.smith@example.com --type Report
 ## licences
 
 ### `its pbi licences`
-List Power BI licence SKUs with consumption. Surfaces the most common fields; pass --json for raw shape.
+List Power BI licence SKUs with consumption.
 ```bash
 its pbi licences
 its pbi licences --watch

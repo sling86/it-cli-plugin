@@ -2,12 +2,12 @@
 
 SharePoint Online — sites, document libraries, lists, files, search, permissions, pages.
 
-> Auto-generated reference. Configure: `its sp setup`. For a command you can name, prefer live help `its sp <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its sp setup`. For a command you can name, prefer live help `its docs show "sp <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## sites
 
 ### `its sp sites`
-List all SharePoint sites. Surfaces the most common fields; pass --json for raw shape.
+List all SharePoint sites.
 Flags: `--all` Include personal (OneDrive) sites
 ```bash
 its sp sites
@@ -50,7 +50,7 @@ Storage usage per site and drive (used/total). Defaults to all sites (up to 100)
 ## drives
 
 ### `its sp drives <siteId>`
-List document libraries on a site. Surfaces the most common fields; pass --json for raw shape.
+List document libraries on a site.
 ```bash
 its sp drives <site-id>
 its sp drives <site-id> --watch
@@ -84,7 +84,7 @@ Flags: `--drive` Drive ID (from `its sp drives <siteId>`) · `--days` Look-back 
 ## lists
 
 ### `its sp lists <siteId>`
-List all lists on a site. Surfaces the most common fields; pass --json for raw shape.
+List all lists on a site.
 Flags: `--all` Include hidden lists
 ```bash
 its sp lists <site-id>
@@ -298,7 +298,7 @@ its sp permissions roles --principal jane.smith
 ```
 
 ### `its sp permissions <siteId>`
-List app-level site permissions. Surfaces the most common fields; pass --json for raw shape.
+List app-level site permissions.
 ```bash
 its sp permissions <site-id>
 its sp permissions <site-id> --watch
@@ -455,7 +455,7 @@ Flags: `--site` Notebooks on this SharePoint site (id or URL) · `--group` Noteb
 ## pages
 
 ### `its sp pages <siteId>`
-List modern pages on a site. Surfaces the most common fields; pass --json for raw shape.
+List modern pages on a site.
 ```bash
 its sp pages <site-id>
 its sp pages <site-id> --watch
@@ -486,7 +486,7 @@ its sp pages publish https://example.sharepoint.com/sites/IT it-help.aspx --conf
 ## dashboard
 
 ### `its sp dashboard`
-Comprehensive SharePoint overview. Surfaces the most common fields; pass --json for raw shape.
+Comprehensive SharePoint overview.
 ```bash
 its sp dashboard
 its sp dashboard --watch

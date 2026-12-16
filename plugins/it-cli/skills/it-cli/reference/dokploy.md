@@ -2,7 +2,7 @@
 
 Dokploy self-hosted PaaS management — projects, apps, databases, deployments, domains, registries, notifications.
 
-> Auto-generated reference. Configure: `its dokploy setup`. For a command you can name, prefer live help `its dokploy <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its dokploy setup`. For a command you can name, prefer live help `its docs show "dokploy <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## projects
 
@@ -305,7 +305,7 @@ its dokploy apps deploy-url my-app --to-file /dev/shm/deploy-url
 ## databases
 
 ### `its dokploy databases`
-List all databases across projects. Surfaces the most common fields; pass --json for raw shape.
+List all databases across projects.
 ```bash
 its dokploy databases
 its dokploy databases --watch
@@ -383,7 +383,7 @@ its dokploy databases delete <db-id> --confirm
 ## deployments
 
 ### `its dokploy deployments <applicationId>`
-List deployments for an application. Surfaces the most common fields; pass --json for raw shape.
+List deployments for an application.
 ```bash
 its dokploy deployments <app-id>
 its dokploy deployments <app-id> --watch
@@ -412,7 +412,7 @@ its dokploy deployments kill <deployment-id> --confirm
 ## domains
 
 ### `its dokploy domains <applicationId>`
-List domains for an application. Surfaces the most common fields; pass --json for raw shape.
+List domains for an application.
 ```bash
 its dokploy domains <app-id>
 its dokploy domains <app-id> --watch
@@ -534,7 +534,7 @@ its dokploy environments set env_7hK2nQ SENTRY_DSN=https://key@sentry.io/1 --con
 ## registries
 
 ### `its dokploy registries`
-List configured container registries. Surfaces the most common fields; pass --json for raw shape.
+List configured container registries.
 ```bash
 its dokploy registries
 its dokploy registries --watch
@@ -543,7 +543,7 @@ its dokploy registries --watch
 ## destinations
 
 ### `its dokploy destinations`
-List configured backup destinations (S3/Wasabi). Surfaces the most common fields; pass --json for raw shape.
+List configured backup destinations (S3/Wasabi).
 ```bash
 its dokploy destinations
 its dokploy destinations --watch
@@ -552,7 +552,7 @@ its dokploy destinations --watch
 ## notifications
 
 ### `its dokploy notifications`
-List configured notification channels. Surfaces the most common fields; pass --json for raw shape.
+List configured notification channels.
 ```bash
 its dokploy notifications
 its dokploy notifications --watch
@@ -561,7 +561,7 @@ its dokploy notifications --watch
 ## dashboard
 
 ### `its dokploy dashboard`
-Overview of all projects, applications, and databases. Surfaces the most common fields; pass --json for raw shape.
+Overview of all projects, applications, and databases.
 ```bash
 its dokploy dashboard
 its dokploy dashboard --watch
@@ -570,7 +570,7 @@ its dokploy dashboard --watch
 ## mounts
 
 ### `its dokploy mounts <app>`
-List mounts (bind/volume/file) for an application. Surfaces the most common fields; pass --json for raw shape.
+List mounts (bind/volume/file) for an application.
 ```bash
 its dokploy mounts <app-id>
 its dokploy mounts <app-id> --watch
@@ -622,7 +622,7 @@ its dokploy webhook setup <app-id> --json --confirm
 ```
 
 ### `its dokploy webhook <app>`
-List GitHub webhooks on the repo backing this application. Surfaces the most common fields; pass --json for raw shape.
+List GitHub webhooks on the repo backing this application.
 ```bash
 its dokploy webhook list <app-id>
 its dokploy webhook list <app-id> --watch
@@ -668,7 +668,7 @@ its dokploy cluster join-token --role manager
 ## containers
 
 ### `its dokploy containers`
-List ALL containers on the Dokploy host (not scoped to app). Surfaces the most common fields; pass --json for raw shape.
+List ALL containers on the Dokploy host (not scoped to app).
 ```bash
 its dokploy containers
 its dokploy containers --watch
@@ -798,7 +798,7 @@ its dokploy github branches owner repo
 ## users
 
 ### `its dokploy users`
-List users + roles in the active Dokploy organization. Surfaces the most common fields; pass --json for raw shape.
+List users + roles in the active Dokploy organization.
 ```bash
 its dokploy users
 its dokploy users --watch
@@ -830,7 +830,7 @@ its dokploy users remove <user-id> --confirm
 ## orgs
 
 ### `its dokploy orgs`
-Organizations the API key has access to. Surfaces the most common fields; pass --json for raw shape.
+Organizations the API key has access to.
 ```bash
 its dokploy orgs
 its dokploy orgs --watch

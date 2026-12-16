@@ -2,7 +2,7 @@
 
 Interactive help UI for the `its` CLI. `docs serve` launches a browser-based command explorer (tree, search, examples) bound to 127.0.0.1 with a random per-session token. `docs open <command>` deep-links to a single page. `docs search <q>` and `docs show <topic>` render help in the terminal.
 
-> Auto-generated reference. Configure: `its docs setup`. For a command you can name, prefer live help `its docs <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its docs setup`. For a command you can name, prefer live help `its docs show "docs <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## build
 
@@ -38,7 +38,7 @@ its docs open entra users
 ## search
 
 ### `its docs search <query>`
-Fuzzy search every command — terminal output. Surfaces the most common fields; pass --json for raw shape.
+Find a command from plain words ("reset a user's password"). A table in a terminal; --ai returns JSON hits with signature and description.
 Flags: `--limit` Max results
 ```bash
 its docs search "offline agents"
@@ -48,7 +48,7 @@ its docs search dokploy apps
 ## show
 
 ### `its docs show <topic>`
-Show one command's help in the terminal (ANSI markdown). Surfaces the most common fields; pass --json for raw shape.
+Full help for a provider, resource or command. Formatted in a terminal; --ai returns JSON with the structured command — args, flags, examples.
 ```bash
 its docs show rmm
 its docs show rmm agents

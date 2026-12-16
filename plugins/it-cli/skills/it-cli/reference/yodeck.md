@@ -2,7 +2,7 @@
 
 Yodeck digital signage (API v2) — list players (Yodeck calls them screens) with workspace, online/offline, last seen and TV status; get one player in full; `doctor` checks the token. Read-only.
 
-> Auto-generated reference. Configure: `its yodeck setup`. For a command you can name, prefer live help `its yodeck <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its yodeck setup`. For a command you can name, prefer live help `its docs show "yodeck <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## players
 

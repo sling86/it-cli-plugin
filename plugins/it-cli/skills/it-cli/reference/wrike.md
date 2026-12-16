@@ -2,12 +2,12 @@
 
 Wrike project management — IT tickets, tasks, contacts, spaces, folders, workflows, onboarding, leavers.
 
-> Auto-generated reference. Configure: `its wrike setup`. For a command you can name, prefer live help `its wrike <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its wrike setup`. For a command you can name, prefer live help `its docs show "wrike <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## tickets
 
 ### `its wrike tickets`
-List IT support tickets. Surfaces the most common fields; pass --json for raw shape.
+List IT support tickets.
 Flags: `--status` Filter by status · `--priority` Filter by priority/importance · `--limit` Maximum number of tickets
 ```bash
 its wrike tickets
@@ -186,7 +186,7 @@ its wrike tickets attach <task-id> ./screenshot.png --json --confirm
 ## tasks
 
 ### `its wrike tasks <folder>`
-List tasks in a folder or project (accepts name or ID). Surfaces the most common fields; pass --json for raw shape.
+List tasks in a folder or project (accepts name or ID).
 Flags: `--status` Filter by status · `--limit` Maximum number of tasks
 ```bash
 its wrike tasks
@@ -305,7 +305,7 @@ its wrike projects tasks "Sprint 23"
 ## contacts
 
 ### `its wrike contacts`
-List all Wrike contacts. Surfaces the most common fields; pass --json for raw shape.
+List all Wrike contacts.
 Flags: `--filter` Filter by name
 ```bash
 its wrike contacts
@@ -334,7 +334,7 @@ its wrike contacts get <user-id>
 ## groups
 
 ### `its wrike groups`
-List Wrike user groups with member counts. Surfaces the most common fields; pass --json for raw shape.
+List Wrike user groups with member counts.
 
 ### `its wrike groups members <group>`
 List the members of one Wrike group. Pass the group ID or title as the positional arg.
@@ -407,7 +407,7 @@ its wrike forms get 'Design Work Request Form'
 ## spaces
 
 ### `its wrike spaces`
-List all Wrike spaces. Surfaces the most common fields; pass --json for raw shape.
+List all Wrike spaces.
 ```bash
 its wrike spaces
 its wrike spaces --watch
@@ -426,7 +426,7 @@ its wrike folders "IT Operations" --watch
 ## workflows
 
 ### `its wrike workflows`
-List all workflows with statuses. Surfaces the most common fields; pass --json for raw shape.
+List all workflows with statuses.
 ```bash
 its wrike workflows
 its wrike workflows --watch
@@ -435,7 +435,7 @@ its wrike workflows --watch
 ## custom-fields
 
 ### `its wrike custom-fields`
-List custom field definitions. Surfaces the most common fields; pass --json for raw shape.
+List custom field definitions.
 Flags: `--filter` Filter by field name
 ```bash
 its wrike custom-fields
@@ -445,7 +445,7 @@ its wrike custom-fields --watch
 ## item-types
 
 ### `its wrike item-types`
-List custom item types (request types). Surfaces the most common fields; pass --json for raw shape.
+List custom item types (request types).
 ```bash
 its wrike item-types
 its wrike item-types --watch
@@ -480,7 +480,7 @@ Get full leaver-ticket details with comments. Pass the id (or Wrike permalink) a
 ## dashboard
 
 ### `its wrike dashboard`
-Overview of IT tickets by status. Surfaces the most common fields; pass --json for raw shape.
+Overview of IT tickets by status.
 ```bash
 its wrike dashboard
 its wrike dashboard --watch

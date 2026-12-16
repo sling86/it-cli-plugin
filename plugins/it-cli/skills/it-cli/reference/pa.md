@@ -2,12 +2,12 @@
 
 Power Platform admin API — environments, Power Automate cloud flows, Power Apps canvas apps, connections.
 
-> Auto-generated reference. Configure: `its pa setup`. For a command you can name, prefer live help `its pa <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its pa setup`. For a command you can name, prefer live help `its docs show "pa <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## environments
 
 ### `its pa environments`
-List Power Platform environments (admin). Surfaces the most common fields; pass --json for raw shape.
+List Power Platform environments (admin).
 ```bash
 its pa environments
 its pa environments --watch

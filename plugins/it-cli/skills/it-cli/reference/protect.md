@@ -2,12 +2,12 @@
 
 UniFi Protect CCTV — cameras, NVR status, storage, motion events, snapshots.
 
-> Auto-generated reference. Configure: `its protect setup`. For a command you can name, prefer live help `its protect <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its protect setup`. For a command you can name, prefer live help `its docs show "protect <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## cameras
 
 ### `its protect cameras`
-List all Protect cameras with status. Surfaces the most common fields; pass --json for raw shape.
+List all Protect cameras with status.
 Flags: `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
 ```bash
 its protect cameras
@@ -42,7 +42,7 @@ Flags: `--width` Snapshot width in px · `--height` Snapshot height in px · `--
 ## nvr
 
 ### `its protect nvr`
-Show NVR status, storage, and capacity. Surfaces the most common fields; pass --json for raw shape.
+Show NVR status, storage, and capacity.
 Flags: `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
 ```bash
 its protect nvr
@@ -69,7 +69,7 @@ its protect retention set --days 14 --confirm --allow-shorter
 ## events
 
 ### `its protect events`
-List Protect events (motion, smart detections). Surfaces the most common fields; pass --json for raw shape.
+List Protect events (motion, smart detections).
 Flags: `--hours` Hours to look back (ignored when --start is given) · `--start` Window start — ISO, local 'YYYY-MM-DD HH:mm', or epoch ms · `--end` Window end (default: now) · `--camera` Camera name or ID — comma-separate for several · `--types <motion|smartDetectZone|ring|sensorMotion>` Event types, server-side filter · `--smart <person|vehicle|animal|package>` Smart-detection labels, filtered client-side (the NVR ignores the query param) · `--all` Page through the whole window — the fix for silently truncated busy sites · `--limit` Maximum events to return (default 30, ignored with --all) · `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
 ```bash
 its protect events --hours 1
@@ -90,7 +90,7 @@ Flags: `--start` Window start — ISO, local 'YYYY-MM-DD HH:mm', or epoch ms · 
 ## dashboard
 
 ### `its protect dashboard`
-Protect overview — NVR, cameras, storage, recent motion. Surfaces the most common fields; pass --json for raw shape.
+Protect overview — NVR, cameras, storage, recent motion.
 Flags: `--site` Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site
 ```bash
 its protect dashboard

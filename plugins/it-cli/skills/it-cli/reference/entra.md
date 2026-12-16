@@ -2,7 +2,7 @@
 
 Microsoft Entra ID (Azure AD) identity management — users, groups, licences, roles, sign-ins, security, directory, onboarding, Microsoft 365 service health, message centre.
 
-> Auto-generated reference. Configure: `its entra setup`. For a command you can name, prefer live help `its entra <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its entra setup`. For a command you can name, prefer live help `its docs show "entra <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## health
 
@@ -199,7 +199,7 @@ its entra users reinstate jane.smith@example.com --from-audit-minutes 120 --conf
 ## groups
 
 ### `its entra groups`
-List Entra ID groups. Surfaces the most common fields; pass --json for raw shape. Use --dynamic to narrow to dynamic-membership groups via server-side $filter (auto-fetches all pages).
+List Entra ID groups. Use --dynamic to narrow to dynamic-membership groups via server-side $filter (auto-fetches all pages).
 Flags: `--top` Number of results · `--all` Fetch all results (overrides --top) · `--filter` OData filter expression · `--dynamic` Only dynamic-membership groups. Server-side $filter (groupTypes/any(t:t eq 'DynamicMembership')); auto-fetches all pages so the result is the true tenant count.
 ```bash
 its entra groups --top 200
@@ -352,7 +352,7 @@ its entra licences waste
 ## roles
 
 ### `its entra roles`
-List activated directory roles. Surfaces the most common fields; pass --json for raw shape.
+List activated directory roles.
 ```bash
 its entra roles
 its entra roles --watch
@@ -391,7 +391,7 @@ its entra roles assignments
 ## signin
 
 ### `its entra signin`
-List recent sign-in logs. Surfaces the most common fields; pass --json for raw shape.
+List recent sign-in logs.
 Flags: `--filter` OData filter expression · `--top` Number of results · `--all` Fetch all results (overrides --top) · `--user` Filter by user ID or UPN (auto-detected) · `--app` Filter by app display name · `--failed` Only failed sign-ins (errorCode ne 0) · `--status <success|failure>` Filter by sign-in status (alias for --failed=true when 'failure', --failed=false when 'success') · `--since` Look-back window (e.g. 1h, 6h, 1d, 7d) · `--type <interactive|non-interactive|all>` Which sign-ins: interactive (default), non-interactive (apps and background tokens, beta API) or all · `--device` Find sign-ins from one PC (name, object id or deviceId). Matched client-side, as the server-side filter times out. Uses --user, else the device's registered owner; searches both types over --since (default 7d)
 ```bash
 its entra signin --since 1h
@@ -450,7 +450,7 @@ its entra tap revoke jane.smith@example.com <method-id>
 ## ca
 
 ### `its entra ca`
-List all Conditional Access policies. Surfaces the most common fields; pass --json for raw shape.
+List all Conditional Access policies.
 Flags: `--state <enabled|disabled|reportOnly>` Filter by state
 ```bash
 its entra ca
@@ -776,7 +776,7 @@ its entra xtenant partner-set <partner-tenant-id> --trust-mfa on --json --confir
 ## audit
 
 ### `its entra audit`
-List directory audit logs. Surfaces the most common fields; pass --json for raw shape.
+List directory audit logs.
 Flags: `--filter` OData filter expression · `--top` Number of results · `--all` Fetch all results (overrides --top) · `--category` Filter by category · `--initiated-by` Filter by initiating user ID (GUID) or app ID · `--target` Filter by target resource ID (GUID) · `--activity` Filter by activityDisplayName (exact match, e.g. 'Add member to group') · `--result <success|failure|timeout>` Filter by result
 ```bash
 its entra audit --filter "activityDateTime ge 2024-01-01T00:00:00Z"

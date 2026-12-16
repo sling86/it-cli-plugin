@@ -2,7 +2,7 @@
 
 Microsoft Teams (Graph) for the logged-in user — list chats, read messages (with edits and reactions), send messages (plain text, Markdown or HTML; URLs become real links; @mentions, quote-replies, files, inline images, Adaptive Cards, importance), edit and delete your own messages, react, check your presence. Channels: list a team's channels, read channel messages and thread replies, post (Markdown or HTML) or reply in a thread, edit your own message. Delegated-only (runs as you via `its auth login`; sending needs ChatMessage.Send, editing/reacting/deleting need Chat.ReadWrite; reading channel messages needs ChannelMessage.Read.All, which must be consented).
 
-> Auto-generated reference. Configure: `its teams setup`. For a command you can name, prefer live help `its teams <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its teams setup`. For a command you can name, prefer live help `its docs show "teams <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## chats
 

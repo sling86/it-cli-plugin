@@ -2,12 +2,12 @@
 
 Tactical RMM endpoint management — agents, live terminal, alerts, software, services, updates, scripts, checks, tasks, policies.
 
-> Auto-generated reference. Configure: `its rmm setup`. For a command you can name, prefer live help `its rmm <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its rmm setup`. For a command you can name, prefer live help `its docs show "rmm <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## agents
 
 ### `its rmm agents`
-List all RMM agents with status, hostname, OS, site. Surfaces the most common fields; pass --json for raw shape.
+List all RMM agents with status, hostname, OS, site.
 Flags: `--search` Match hostname, agent ID, client, site, user, serial or IP · `--status <online|offline|overdue>` Filter by status · `--type <server|workstation>` Filter by type · `--client` Filter by client name · `--site` Filter by site name · `--rebooted-since` Only agents whose last boot is more recent than this — ISO timestamp or relative span (7d, 24h, 30m)
 ```bash
 its rmm agents

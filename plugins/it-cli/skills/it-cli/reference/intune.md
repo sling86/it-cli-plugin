@@ -2,7 +2,7 @@
 
 Microsoft Intune device management — managed devices, apps, platform scripts, remediations, compliance policies, ESP, Autopilot.
 
-> Auto-generated reference. Configure: `its intune setup`. For a command you can name, prefer live help `its intune <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its intune setup`. For a command you can name, prefer live help `its docs show "intune <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## devices
 
@@ -115,7 +115,7 @@ its intune compliance why LAPTOP-042 --all
 ## apps
 
 ### `its intune apps`
-List managed apps. Surfaces the most common fields; pass --json for raw shape.
+List managed apps.
 Flags: `--top` Number of results (default 50, paginates automatically) · `--all` Fetch all results (overrides --top) · `--with-assignments` Include assignment target group IDs inline (one extra column)
 ```bash
 its intune apps
@@ -176,7 +176,7 @@ Flags: `--failed` Only devices where the install failed
 ## scripts
 
 ### `its intune scripts`
-List platform scripts. Surfaces the most common fields; pass --json for raw shape.
+List platform scripts.
 Flags: `--top` Number of results (default 50, paginates automatically) · `--all` Fetch all results (overrides --top)
 ```bash
 its intune scripts
@@ -199,7 +199,7 @@ its intune scripts status <script-id> --watch
 ## remediations
 
 ### `its intune remediations`
-List proactive remediation scripts. Surfaces the most common fields; pass --json for raw shape.
+List proactive remediation scripts.
 Flags: `--top` Number of results (default 50, paginates automatically) · `--all` Fetch all results (overrides --top)
 ```bash
 its intune remediations
@@ -222,7 +222,7 @@ its intune remediations status <id> --watch
 ## policies
 
 ### `its intune policies`
-List device compliance policies. Surfaces the most common fields; pass --json for raw shape.
+List device compliance policies.
 Flags: `--top` Number of results (default 50, paginates automatically) · `--all` Fetch all results (overrides --top) · `--with-assignments` Include assignment target group IDs inline (one extra column)
 ```bash
 its intune policies
@@ -245,7 +245,7 @@ its intune policies configs
 ## esp
 
 ### `its intune esp`
-List Enrollment Status Page profiles. Surfaces the most common fields; pass --json for raw shape.
+List Enrollment Status Page profiles.
 ```bash
 its intune esp
 its intune esp --watch
@@ -270,7 +270,7 @@ its intune esp update <profile-id> --timeout 120 --json --confirm
 ## autopilot
 
 ### `its intune autopilot`
-List Autopilot deployment profiles. Surfaces the most common fields; pass --json for raw shape.
+List Autopilot deployment profiles.
 ```bash
 its intune autopilot
 its intune autopilot --watch

@@ -2,7 +2,7 @@
 
 Microsoft Purview compliance, read-only — retention policies and their rules (locations, action, duration) and retention labels with their publish and auto-apply policies.
 
-> Auto-generated reference. Configure: `its purview setup`. For a command you can name, prefer live help `its purview <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its purview setup`. For a command you can name, prefer live help `its docs show "purview <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## retention
 

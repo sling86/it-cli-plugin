@@ -2,7 +2,7 @@
 
 Commands invoked as `its <command>`, without a provider — cross-provider lookups, configuration, and session management. Every one accepts `--help`.
 
-> Auto-generated reference. For a command you can name, prefer live help `its <command> --help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. For a command you can name, prefer live help `its <command> --help --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 **Changes state:** `auth`, `log`, `plan`, `secrets`, `setup`, `trust-cert`. Everything else here is read-only.
 

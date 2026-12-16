@@ -17,7 +17,18 @@ its <provider> <resource> [action] [positional_args...] [--flags]
 
 - Default action is `list` when omitted.
 - Every command supports `--ai` for machine-readable JSON.
-- Help at every level: `its --help` · `its <provider>` · `its <provider> <resource> help`.
+
+## Finding the right command
+
+There are over a thousand commands. Don't guess at names and don't load the whole reference — look it up:
+
+```bash
+its docs search "reset a user's password" --ai   # plain words are fine; top hits with signatures
+its docs show "entra users set-password" --ai    # that command's args, flags and examples as JSON
+its --skill entra                                # one provider's full reference (Markdown)
+```
+
+Help at every level also comes back as JSON with `--ai`: `its --ai` (providers and global commands), `its entra --ai` (every resource and action), `its entra users disable --help --ai` (one command in full).
 
 ## Always use `--ai` when processing output
 

@@ -2,7 +2,7 @@
 
 Microsoft Outlook (Graph) mailbox + calendar — list/search/send mail, manage drafts, organise folders, schedule events, check free/busy, configure auto-reply and inbox rules.
 
-> Auto-generated reference. Configure: `its outlook setup`. For a command you can name, prefer live help `its outlook <resource> help` (always current) — read this file to discover what exists. [Index](./index.md)
+> Auto-generated reference. Configure: `its outlook setup`. For a command you can name, prefer live help `its docs show "outlook <resource> <action>" --ai` (always current); to find one, `its docs search "<words>" --ai`. [Index](./index.md)
 
 ## mail
 
@@ -20,6 +20,10 @@ its outlook mail --folder sentitems
 ### `its outlook mail get <message_id>`
 Get a single message including body, recipients, and flags.
 Flags: `--no-body` Skip the body content (faster, smaller output) · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook mail get AAMkAGI2...
+its outlook mail get AAMkAGI2... --no-body
+```
 
 ### `its outlook mail export <message_id>`
 Save a message as a .eml file — the full raw MIME with headers, body, inline images and attachments intact (Graph /$value). Opens in Outlook or Thunderbird, and can be attached to another message.
@@ -32,6 +36,9 @@ its outlook mail export <message_id> --user leaver@example.com --out msg.eml
 ### `its outlook mail headers <message_id>`
 Show a message's internet headers + parsed antispam verdict (SCL/SFV/CAT/BCL + spf/dkim/dmarc/compauth). The 'why did this land in Junk' tool. Add --all for every raw header.
 Flags: `--all` Show every raw internet header, not just the antispam summary · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook mail headers AAMkAGI2...
+```
 
 ### `its outlook mail search <query>`
 Keyword search across the mailbox using Graph $search (KQL syntax).
@@ -46,6 +53,9 @@ its outlook mail search renewal
 ### `its outlook mail thread <conversation_id>`
 List every message in the same conversation (entire thread).
 Flags: `--top` Max messages (0 = the whole thread) · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook mail thread AAQkAGI2...
+```
 
 ### `its outlook mail move <message_id> <folder_id>`
 Move a message to another folder.
@@ -168,6 +178,10 @@ its outlook drafts send AAMkAGDraft01 --user jane.smith@example.com --confirm
 ### `its outlook drafts`
 List draft messages (convenience for `mail list --folder drafts`).
 Flags: `--top` Number of drafts (max 50) · `--skip` Skip first N (pagination) · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook drafts
+its outlook drafts --user shared@example.com
+```
 
 ### `its outlook drafts delete <id>`
 Delete a draft by message id. Refuses anything that is not a draft, so a mistyped id cannot delete a sent or received message through this command. Permanent — use --confirm.
@@ -181,10 +195,17 @@ its outlook drafts delete AAMkAGI2... --confirm
 ### `its outlook folders`
 List mail folders with counts (totalItemCount, unreadItemCount). Graph returns the root level only, so nested folders need --all.
 Flags: `--all` Walk the whole hierarchy, not just the root level · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook folders
+its outlook folders --all
+```
 
 ### `its outlook folders get <folder_id>`
 Get a single mail folder by ID or well-known name (inbox, sentitems, drafts, deleteditems, archive).
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook folders get inbox
+```
 
 ### `its outlook folders create <name>`
 Create a new mail folder (optionally nested under a parent).
@@ -213,6 +234,9 @@ its outlook folders delete "IT Archive" --user jane.smith@example.com --confirm
 ### `its outlook attachments <message_id>`
 List attachments on a message.
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook attachments AAMkAGI2...
+```
 
 ### `its outlook attachments extract <message_id> [attachment_id]`
 Readable TEXT out of an attachment — DOCX, XLSX (tab-separated per sheet), PPTX (per slide), PDF (needs pdftotext), HTML, CSV/plain text. --all does every readable attachment on the message, skipping inline images. Nothing is written to disk.
@@ -258,6 +282,9 @@ its outlook events --start 2026-05-25 --end 2026-06-01
 ### `its outlook events get <event_id>`
 Get a single calendar event by ID.
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook events get AAMkAGI2...
+```
 
 ### `its outlook events create`
 Create a calendar event. Times default to UTC unless --tz is set.
@@ -302,12 +329,19 @@ its outlook events availability "a@b.com,c@d.com" --start 2026-05-21T09:00:00Z -
 ### `its outlook settings get`
 Get full mailbox settings (time zone, locale, working hours, auto-reply state).
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook settings get
+its outlook settings get --user jane.smith@example.com
+```
 
 ## autoreply
 
 ### `its outlook autoreply get`
 Get current automatic reply (out-of-office) settings.
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook autoreply get --user jane.smith@example.com
+```
 
 ### `its outlook autoreply set`
 Configure automatic reply. Use --status to toggle disabled/alwaysEnabled/scheduled. For scheduled, pass --start and --end.
@@ -322,6 +356,9 @@ its outlook autoreply set --status scheduled --start 2026-05-25T09:00:00 --end 2
 ### `its outlook categories`
 List master categories (named colour labels available for `mail categorise`).
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook categories
+```
 
 ### `its outlook categories create <name>`
 Add a master category. The name is fixed once created — Graph cannot rename one.
@@ -349,6 +386,10 @@ its outlook categories delete "Waiting on supplier" --confirm
 ### `its outlook rules`
 List inbox message rules.
 Flags: `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook rules
+its outlook rules --user jane.smith@example.com
+```
 
 ### `its outlook rules create`
 Create an inbox rule. Conditions + actions take raw JSON (Graph schema). See https://learn.microsoft.com/graph/api/resources/messagerule for shape.
@@ -370,6 +411,9 @@ its outlook rules list --user jane.smith@example.com
 ### `its outlook contacts search <query>`
 Search the /people graph for matching contacts and frequent collaborators.
 Flags: `--top` Max results (default 10, max 25) · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
+```bash
+its outlook contacts search "jane" --top 5
+```
 
 ## triage
 
