@@ -101,15 +101,15 @@ its outlook mail categorise AAMkAGI1AAAt0M0AAA= "IT,Follow up" --user jane.smith
 ```
 
 ### `its outlook mail delete [message_id]`
-Delete one or more messages (moves to Deleted Items) and notes which folder each came from, so `mail restore` can put it back. A message already in Deleted Items is deleted permanently and cannot be restored. Pass a single id positionally, or pipe `mail list --json` to stdin with --stdin for bulk delete.
+Delete one or more messages (moves to Deleted Items) and notes which folder each came from, so `mail restore` can put it back. A message already in Deleted Items is deleted permanently and cannot be restored. Pass a single id positionally, or pipe `mail list --json` to stdin with --stdin and an explicit --max-input for bulk delete.
 Flags: `--confirm` Required for every delete (single and bulk) · `--stdin` Read newline/JSON list of message ids from stdin · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
 ```bash
 its outlook mail delete <message_id> --confirm
-its outlook mail --filter "from/emailAddress/address eq 'spammer@x'" --json | its outlook mail delete --stdin --confirm
+its outlook mail --filter "from/emailAddress/address eq 'spammer@x'" --json | its outlook mail delete --stdin --confirm --max-input 100
 ```
 
 ### `its outlook mail restore [message_id]`
-Move deleted messages back to the folder each came from. Uses the local journal `mail delete` writes (~/.its/state/outlook-deleted.jsonl, kept 30 days); for a message with no entry, --to <folder> says where it goes. Pass ids, --stdin, --last N or --since 1h. Without --confirm it only shows the plan.
+Move deleted messages back to the folder each came from. Uses the local journal `mail delete` writes (~/.its/state/outlook-deleted.jsonl, kept 30 days); for a message with no entry, --to <folder> says where it goes. Pass ids, --stdin, --last N or --since 1h. With --stdin, --max-input defaults to 100. Without --confirm it only shows the plan.
 Flags: `--confirm` Required to move anything · `--stdin` Read message ids from stdin · `--last` The N most recent deletes in the journal · `--since` Deletes in the journal since a window (1h, 2d, today, a date) · `--to` Folder (id or name) for messages the journal has no entry for · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
 ```bash
 its outlook mail restore <id_in_deleted_items> --confirm
@@ -262,11 +262,11 @@ its outlook attachments add <draft_id> --file logo.png --content-type image/png 
 ```
 
 ### `its outlook attachments delete <message_id> [attachment_id]`
-Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. Bulk: pass <message_id> and pipe `attachments list --json` to stdin with --stdin.
+Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. Bulk: pass <message_id> and pipe `attachments list --json` to stdin with --stdin and an explicit --max-input.
 Flags: `--confirm` Required for bulk (--stdin) deletes · `--stdin` Read newline/JSON list of attachment ids from stdin · `--user` Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me.
 ```bash
 its outlook attachments delete <message_id> <attachment_id> --confirm
-its outlook attachments <message_id> --json | its outlook attachments delete <message_id> --stdin --confirm
+its outlook attachments <message_id> --json | its outlook attachments delete <message_id> --stdin --confirm --max-input 100
 ```
 
 ## events

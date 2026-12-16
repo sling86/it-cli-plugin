@@ -152,15 +152,15 @@ its entra users stale --include-disabled
 ```
 
 ### `its entra users disable <id>`
-Disable a user account (requires --confirm). Pass --revoke-sessions to also kill active refresh tokens + cookies — recommended during offboarding so the user is forced out of M365 immediately.
-Flags: `--confirm` Confirm the disable · `--revoke-sessions` Also call /revokeSignInSessions — invalidates refresh tokens and forces re-auth on all clients
+Disable a user account (requires --confirm). Pass --revoke-sessions to also invalidate refresh tokens and session cookies. Revocation can take a few minutes to reach every app.
+Flags: `--confirm` Confirm the disable · `--revoke-sessions` Also call /revokeSignInSessions to invalidate refresh tokens and session cookies
 ```bash
 its entra users disable jane.smith@example.com --confirm
 its entra users disable jane.smith@example.com --revoke-sessions --confirm
 ```
 
 ### `its entra users revoke-sessions <id>`
-Revoke all sign-in sessions for a user (POST /users/{id}/revokeSignInSessions). Forces re-auth on all clients without disabling the account.
+Revoke sign-in sessions for a user (POST /users/{id}/revokeSignInSessions) without disabling the account. Revocation can take a few minutes to reach every app.
 Flags: `--confirm` Confirm the revoke
 ```bash
 its entra users revoke-sessions jane.smith@example.com --confirm
