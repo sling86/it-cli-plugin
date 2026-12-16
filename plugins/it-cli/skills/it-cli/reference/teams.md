@@ -118,7 +118,7 @@ its teams meetings transcript <joinUrl> --format vtt --to-file meeting.vtt
 ## teams
 
 ### `its teams teams archive <team>`
-Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint also makes its SharePoint site read-only. Graph does this in the background, so this waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All.
+Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint asks Graph to make its SharePoint site read-only for members when archiving. The command waits (up to --timeout) and checks `isArchived`; Graph has no read for the site's read-only state, so that part is reported as unverified. On a team that is already archived the flag cannot be applied, and the command exits 1. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All.
 Flags: `--read-only-sharepoint` Also make the team's SharePoint site read-only for members · `--timeout` Seconds to wait for it to land (default 60) · `--confirm` Archive it
 ```bash
 its teams teams archive "Store Ops"
