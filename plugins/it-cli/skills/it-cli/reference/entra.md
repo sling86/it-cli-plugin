@@ -980,6 +980,20 @@ Flags: `--confirm` Remove it
 its entra apps remove-cert its-sp-groups-reader 48F2F8FF9C32A8448E965CE0C3CCBFE609F1EE8A --confirm
 ```
 
+### `its entra apps remove-password <app> <key_id>`
+Remove one client secret (by keyId) from an app registration. Anything still using that secret stops signing in. Refuses when it is the app's last live credential (secret or certificate). Previews without --confirm; reads back after.
+Flags: `--confirm` Remove it
+```bash
+its entra apps remove-password "Entra MCP Server" 4971a5d2-e663-46fd-875f-2c9e2f418d24 --confirm
+```
+
+### `its entra apps remove-permission <app> <permissions>`
+Remove declared permissions from an app registration's requested list (requiredResourceAccess). The opposite of what `apps apply` adds; it does not touch grants that already exist (see `consent remove-scope` / `consent app-role-revoke`) and warns about them. Previews without --confirm; reads back after.
+Flags: `--type <role|scope>` role = application permission, scope = delegated · `--resource-app-id` Resource appId (default: Microsoft Graph) · `--confirm` Remove them
+```bash
+its entra apps remove-permission c15df88c-3070-4606-a95b-27a871b6a7da Mail.ReadWrite,Mail.Send --type role --confirm
+```
+
 ### `its entra apps add-password <app>`
 Rotate / add a client secret on an existing app registration. The plaintext secretText is only returned once.
 Flags: `--name` Display name for the secret · `--months` Lifetime in months

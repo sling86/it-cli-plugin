@@ -2,12 +2,12 @@
 
 > Auto-generated from the live command definitions. Do not edit by hand.
 
-**21 providers** · **287 resources** · **1089 commands**. Pick a provider for its full command list.
+**21 providers** · **287 resources** · **1091 commands**. Pick a provider for its full command list.
 
 | Provider | Alias | Resources | Commands |
 |----------|-------|-----------|----------|
 | [Tactical RMM](./rmm.md) | `rmm` | 22 | 95 |
-| [Entra ID](./entra.md) | `entra` | 27 | 153 |
+| [Entra ID](./entra.md) | `entra` | 27 | 155 |
 | [Dokploy](./dokploy.md) | `dokploy` | 25 | 126 |
 | [Bitwarden](./bw.md) | `bw` | 17 | 72 |
 | [SharePoint](./sp.md) | `sp` | 14 | 69 |
