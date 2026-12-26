@@ -536,9 +536,10 @@ its rmm tasks create <agent-id> --name "Weekly reboot" --script <script-id> --da
 ```
 
 ### `its rmm tasks edit`
-Enable or disable an existing task without delete+recreate. Recreating a policy checkfailure task would lose its assigned_check wiring, so this is the only safe way to arm or disarm a remediation. Also retunes name, severity and run-asap.
-Flags: `--task` Task ID to edit · `--enable` Switch the task on · `--disable` Switch the task off. Use to disarm a policy-wide remediation, or to retire a superseded deployer without deleting it. · `--name` Rename the task · `--severity <error|warning|info>` Alert severity · `--run-asap` Run as soon as possible after a missed schedule
+Enable or disable an existing task without delete+recreate. Recreating a policy checkfailure task would lose its assigned_check wiring, so this is the only safe way to arm or disarm a remediation. Also retunes name, severity and run-asap, and changes the days of a weekly task (the time stays).
+Flags: `--task` Task ID to edit · `--enable` Switch the task on · `--disable` Switch the task off. Use to disarm a policy-wide remediation, or to retire a superseded deployer without deleting it. · `--name` Rename the task · `--severity <error|warning|info>` Alert severity · `--run-asap` Run as soon as possible after a missed schedule · `--weekdays` Replace the days a weekly task runs on (mon,tue,wed,thu,fri,sat,sun). Weekly tasks only
 ```bash
+its rmm tasks edit --task 92 --weekdays mon,tue,wed,thu,fri --confirm
 its rmm tasks edit --task 243 --enable --confirm
 its rmm tasks edit --task 15 --disable --confirm
 ```
